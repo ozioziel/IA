@@ -1,0 +1,22 @@
+{
+  "test": {
+    "top1": 0.7517,
+    "top3": 0.8824,
+    "top5": 0.9172
+  },
+  "comparacion_crudo_vs_limpio": {
+    "crudo": {
+      "val": 0.6913,
+      "test": 0.6458
+    },
+    "limpio": {
+      "val": 0.7787,
+      "test": 0.727
+    }
+  },
+  "config": {
+    "max_features": "sqrt",
+    "min_samples_leaf": 2,
+    "n_estimators": 500
+  }
+}

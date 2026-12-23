@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Tema" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/sala</item>
+        <item name="android:colorBackground">@color/panel</item>
+        <item name="android:statusBarColor">@color/sala</item>
+        <item name="android:navigationBarColor">@color/sala</item>
+        <item name="android:colorAccent">@color/manos</item>
+        <item name="android:textColorPrimary">@color/voz</item>
+        <item name="android:textColorSecondary">@color/tenue</item>
+        <item name="android:fontFamily">@font/hiper_regular</item>
+        <item name="android:alertDialogTheme">@style/Dialogo</item>
+    </style>
+    <style name="Dialogo" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">@color/manos</item>
+        <item name="android:colorBackground">@color/panel</item>
+        <item name="android:windowBackground">@drawable/fondo_dialogo</item>
+        <item name="android:textColorPrimary">@color/voz</item>
+        <item name="android:textColorSecondary">@color/tenue</item>
+        <item name="android:fontFamily">@font/hiper_regular</item>
+    </style>
+    <style name="Boton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_height">76dp</item>
+        <item name="android:layout_marginStart">4dp</item>
+        <item name="android:layout_marginEnd">4dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">6dp</item>
+        <item name="android:paddingStart">2dp</item>
+        <item name="android:paddingEnd">2dp</item>
+        <item name="android:drawablePadding">4dp</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:textColor">@color/tinta_boton</item>
+        <item name="android:drawableTint">@color/tinta_boton</item>
+        <item name="android:fontFamily">@font/hiper_bold</item>
+        <item name="android:background">@drawable/fondo_boton</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+    <style name="Titulo">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">22dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/manos</item>
+        <item name="android:fontFamily">@font/hiper_bold</item>
+    </style>
+    <style name="Parrafo">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:lineSpacingMultiplier">1.2</item>
+        <item name="android:textColor">@color/voz</item>
+    </style>
+</resources>

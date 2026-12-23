@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app">Manos y Voz</string>
+    <string name="listo">Listo: haz una seña y baja las manos al terminar</string>
+    <string name="viendo">Viendo la seña…</string>
+    <string name="sin_persona">No veo a nadie. Encuadra a la persona de la cintura hacia arriba.</string>
+    <string name="preparando_senas">Preparando el reconocimiento de señas…</string>
+    <string name="falta_camara">La app necesita la cámara para ver las señas. Toca aquí para permitirla.</string>
+    <string name="sena_desconocida">Esa seña no parece estar entre las 20 que conozco</string>
+    <string name="sena_dudosa">No estoy seguro: ¿%1$s o %2$s? Repítela, por favor.</string>
+    <string name="camara_frontal">Cámara frontal: la pantalla mira a quien hace señas</string>
+    <string name="camara_trasera">Cámara trasera: apunta a quien hace señas</string>
+    <string name="ayuda_vr">Toca para repetir lo último. Mantén presionado para salir.</string>
+    <string name="escuchar">Escuchar</string>
+    <string name="escuchando">Escuchando</string>
+    <string name="preparando_voz">Preparando</string>
+    <string name="cambiar_camara">Cambiar cámara</string>
+    <string name="modo_vr">Modo VR</string>
+    <string name="ajustes">Ajustes</string>
+    <string name="quien_senas">SEÑAS</string>
+    <string name="quien_voz">VOZ</string>
+    <string name="vacio">Haz una seña frente a la cámara y el celular la dirá en voz alta. Si alguien habla, sus palabras aparecerán aquí.</string>
+    <string name="cerrar">Cerrar</string>
+    <string name="ajuste_puntos">Mostrar los puntos de las manos</string>
+    <string name="ajuste_repetir">Repetir en voz alta lo que escucho</string>
+    <string name="ajuste_velocidad">Velocidad de la voz</string>
+    <string name="ajuste_lentes">Distancia entre los lentes del casco</string>
+    <string name="ajuste_tamano">Tamaño de la imagen en VR</string>
+    <string name="titulo_palabras">Palabras que reconoce (ASL)</string>
+    <string name="titulo_rendimiento">Rendimiento</string>
+    <string name="rendimiento">%1$d imágenes analizadas por segundo</string>
+    <string name="sin_medir">Todavía sin medir</string>
+    <string name="valor_porcentaje">%1$d %%</string>
+    <string name="valor_mm">%1$d mm</string>
+    <string name="sin_voz_sistema">Para repetir lo que escucho, instala una voz en español en Ajustes del celular, Texto a voz.</string>
+    <string name="titulo_acerca">Acerca de</string>
+    <string name="acerca">Reconoce 20 señas de la lengua de señas americana (ASL). No reconoce lengua de señas boliviana. Puede equivocarse: no la uses para emergencias ni decisiones médicas o legales.\n\nLa cámara y el micrófono se procesan en el celular; la app no usa internet ni guarda grabaciones.\n\nProyecto final de Inteligencia Artificial. Usa MediaPipe y Vosk (Apache 2.0), voz Piper es_MX ald, letra Atkinson Hyperlegible (OFL) y datos de ASL Citizen.</string>
+</resources>

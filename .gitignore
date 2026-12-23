@@ -1,0 +1,33 @@
+# Entornos y cachés (se regeneran)
+.venv/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+node_modules/
+
+# Comprimidos y datasets pesados (guardar fuera de GitHub)
+*.zip
+*.tar.gz
+*.rar
+*.npz
+*.crdownload
+
+# Ejecutables y builds
+*.exe
+*.apk
+*.aab
+**/app_android/construido/
+**/app_android/dependencias/
+
+# Video y audio pesados
+*.mp4
+*.mov
+*.wav
+
+# Claves de firma: nunca subir
+*.keystore
+*.jks
+
+# Salidas repetidas del entrenamiento
+Proyecto Final IA/output/
+Proyecto Final IA/output_cotidiano_20/

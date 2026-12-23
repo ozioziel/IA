@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true">
+        <shape><solid android:color="@color/manos" /><corners android:radius="8dp" /></shape>
+    </item>
+    <item>
+        <shape><solid android:color="@color/fondo_subtitulo" /><corners android:radius="8dp" /></shape>
+    </item>
+</selector>

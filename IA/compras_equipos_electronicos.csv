@@ -1,0 +1,401 @@
+﻿id_transaccion,productos
+T0001,Smart TV|Soporte de pared
+T0002,Audífonos Bluetooth|Consola|Control adicional
+T0003,Trípode
+T0004,Audífonos Bluetooth|Funda|Smartphone
+T0005,Cámara digital|Tarjeta microSD|Trípode
+T0006,Cable HDMI|Consola|Control adicional
+T0007,Repetidor Wi-Fi|Router Wi-Fi
+T0008,Hub USB-C|Laptop|Mouse inalámbrico|Teclado inalámbrico
+T0009,Hub USB-C|Laptop|Mouse inalámbrico
+T0010,Cámara digital|Tarjeta microSD
+T0011,Audífonos Bluetooth|Funda|Smartphone
+T0012,Audífonos Bluetooth|Smartphone
+T0013,Cable HDMI|Control adicional|Protector de pantalla
+T0014,Cargador USB-C|Smartphone
+T0015,Cable HDMI|Consola|Control adicional
+T0016,Hub USB-C|Laptop|Monitor
+T0017,Cable HDMI|Consola|Control adicional|Repetidor Wi-Fi
+T0018,Hub USB-C|Laptop|Mouse inalámbrico
+T0019,Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0020,Hub USB-C|Laptop|Mouse inalámbrico|Teclado inalámbrico
+T0021,Laptop|Mouse inalámbrico
+T0022,Cargador USB-C|Smartphone
+T0023,Hub USB-C|Laptop|Teclado inalámbrico
+T0024,Barra de sonido|Cable HDMI|Smart TV
+T0025,Hub USB-C|Laptop|Mouse inalámbrico
+T0026,Audífonos Bluetooth|Cargador USB-C|Protector de pantalla|Smartphone
+T0027,Cable Ethernet|Repetidor Wi-Fi|Router Wi-Fi
+T0028,Audífonos Bluetooth|Cable HDMI|Consola|Control adicional
+T0029,Audífonos Bluetooth|Cable HDMI|Consola|Control adicional
+T0030,Hub USB-C|Laptop|Monitor|Mouse inalámbrico
+T0031,Consola|Control adicional
+T0032,Hub USB-C|Laptop|Mouse inalámbrico
+T0033,Audífonos Bluetooth|Funda|Protector de pantalla|Smartphone
+T0034,Laptop|Monitor|Mouse inalámbrico|Teclado inalámbrico
+T0035,Hub USB-C|Laptop|Monitor|Mouse inalámbrico
+T0036,Audífonos Bluetooth|Consola|Control adicional
+T0037,Consola|Control adicional|Smartphone
+T0038,Cámara digital|Tarjeta microSD|Trípode
+T0039,Barra de sonido|Cable HDMI
+T0040,Barra de sonido|Cable HDMI|Smart TV|Soporte de pared
+T0041,Audífonos Bluetooth|Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0042,Audífonos Bluetooth|Cable Ethernet|Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0043,Funda|Smartphone
+T0044,Audífonos Bluetooth|Cargador USB-C|Funda|Smartphone
+T0045,Laptop|Monitor|Teclado inalámbrico
+T0046,Consola|Control adicional
+T0047,Laptop|Mouse inalámbrico
+T0048,Barra de sonido|Cable HDMI|Smart TV|Soporte de pared
+T0049,Mouse inalámbrico
+T0050,Cable HDMI|Smart TV|Soporte de pared
+T0051,Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0052,Audífonos Bluetooth|Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0053,Cámara digital|Tarjeta microSD
+T0054,Cable HDMI|Consola|Control adicional
+T0055,Audífonos Bluetooth|Funda|Protector de pantalla
+T0056,Router Wi-Fi|Smart TV
+T0057,Cable HDMI|Consola|Control adicional
+T0058,Audífonos Bluetooth|Consola|Control adicional|Funda
+T0059,Cable HDMI|Smart TV
+T0060,Hub USB-C|Laptop|Teclado inalámbrico
+T0061,Hub USB-C|Monitor|Tarjeta microSD
+T0062,Cable HDMI|Smart TV
+T0063,Cable HDMI|Smart TV
+T0064,Monitor|Mouse inalámbrico
+T0065,Consola|Control adicional|Hub USB-C
+T0066,Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0067,Audífonos Bluetooth|Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0068,Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0069,Mouse inalámbrico|Trípode
+T0070,Protector de pantalla|Smartphone
+T0071,Hub USB-C|Laptop|Mouse inalámbrico|Teclado inalámbrico
+T0072,Laptop|Monitor|Mouse inalámbrico
+T0073,Barra de sonido|Cable HDMI|Smart TV|Smartphone
+T0074,Hub USB-C|Laptop|Monitor|Mouse inalámbrico|Teclado inalámbrico
+T0075,Cable Ethernet|Router Wi-Fi
+T0076,Hub USB-C|Laptop|Monitor|Mouse inalámbrico
+T0077,Hub USB-C|Laptop|Mouse inalámbrico|Teclado inalámbrico
+T0078,Hub USB-C|Mouse inalámbrico|Teclado inalámbrico
+T0079,Cámara digital|Tarjeta microSD
+T0080,Cargador USB-C|Protector de pantalla|Smartphone
+T0081,Cable HDMI|Consola
+T0082,Audífonos Bluetooth|Consola|Control adicional|Protector de pantalla
+T0083,Laptop|Monitor|Mouse inalámbrico
+T0084,Funda|Smartphone
+T0085,Laptop|Monitor|Mouse inalámbrico|Teclado inalámbrico
+T0086,Cargador USB-C|Funda|Monitor|Protector de pantalla|Smartphone
+T0087,Laptop|Mouse inalámbrico
+T0088,Cámara digital|Trípode
+T0089,Soporte de pared
+T0090,Cámara digital|Tarjeta microSD|Trípode
+T0091,Laptop|Mouse inalámbrico
+T0092,Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0093,Cable Ethernet|Router Wi-Fi
+T0094,Cargador USB-C|Funda|Monitor|Protector de pantalla|Smartphone
+T0095,Hub USB-C|Mouse inalámbrico|Teclado inalámbrico
+T0096,Cable HDMI|Consola|Control adicional
+T0097,Cable Ethernet|Router Wi-Fi
+T0098,Cable HDMI|Consola|Control adicional
+T0099,Hub USB-C|Laptop|Mouse inalámbrico|Teclado inalámbrico
+T0100,Funda|Protector de pantalla|Smartphone
+T0101,Barra de sonido|Smart TV|Soporte de pared
+T0102,Barra de sonido|Cable HDMI|Smart TV
+T0103,Funda|Smartphone
+T0104,Hub USB-C|Laptop|Monitor|Mouse inalámbrico
+T0105,Router Wi-Fi|Tarjeta microSD
+T0106,Laptop|Monitor|Teclado inalámbrico
+T0107,Audífonos Bluetooth|Funda|Protector de pantalla
+T0108,Audífonos Bluetooth|Cable HDMI|Consola|Control adicional
+T0109,Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0110,Cargador USB-C|Funda|Smartphone
+T0111,Hub USB-C|Laptop|Mouse inalámbrico|Smartphone|Teclado inalámbrico
+T0112,Cable Ethernet|Router Wi-Fi
+T0113,Hub USB-C|Laptop
+T0114,Cámara digital|Laptop
+T0115,Cable HDMI|Consola|Smart TV|Soporte de pared
+T0116,Cable Ethernet|Repetidor Wi-Fi|Router Wi-Fi
+T0117,Barra de sonido|Cable HDMI|Smart TV|Soporte de pared
+T0118,Funda|Protector de pantalla|Smartphone
+T0119,Hub USB-C|Laptop|Mouse inalámbrico|Teclado inalámbrico
+T0120,Hub USB-C|Laptop|Mouse inalámbrico|Teclado inalámbrico
+T0121,Cámara digital|Tarjeta microSD
+T0122,Cámara digital|Tarjeta microSD|Trípode
+T0123,Cable HDMI|Consola|Control adicional
+T0124,Cable HDMI|Smart TV
+T0125,Hub USB-C|Laptop|Monitor
+T0126,Repetidor Wi-Fi|Router Wi-Fi
+T0127,Cámara digital|Smartphone
+T0128,Monitor|Mouse inalámbrico|Teclado inalámbrico
+T0129,Cable Ethernet|Router Wi-Fi
+T0130,Audífonos Bluetooth|Funda|Protector de pantalla|Smartphone
+T0131,Hub USB-C|Mouse inalámbrico
+T0132,Cable HDMI|Consola
+T0133,Laptop|Mouse inalámbrico
+T0134,Hub USB-C|Laptop|Monitor|Mouse inalámbrico
+T0135,Audífonos Bluetooth|Funda|Smartphone
+T0136,Barra de sonido|Cable HDMI|Smart TV|Soporte de pared
+T0137,Barra de sonido|Smart TV
+T0138,Smart TV|Soporte de pared
+T0139,Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0140,Consola|Control adicional
+T0141,Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0142,Cable HDMI|Consola|Control adicional
+T0143,Cable Ethernet|Router Wi-Fi
+T0144,Barra de sonido|Smart TV
+T0145,Tarjeta microSD|Trípode
+T0146,Barra de sonido|Cable HDMI|Smart TV
+T0147,Barra de sonido|Cable HDMI|Smart TV|Soporte de pared
+T0148,Laptop|Monitor
+T0149,Audífonos Bluetooth|Cargador USB-C|Funda|Smartphone|Soporte de pared
+T0150,Cable Ethernet|Protector de pantalla|Repetidor Wi-Fi|Router Wi-Fi
+T0151,Funda|Laptop|Monitor|Mouse inalámbrico
+T0152,Cable HDMI
+T0153,Mouse inalámbrico
+T0154,Cable Ethernet|Router Wi-Fi|Trípode
+T0155,Laptop|Mouse inalámbrico|Teclado inalámbrico
+T0156,Cámara digital
+T0157,Cámara digital|Trípode
+T0158,Laptop|Monitor|Mouse inalámbrico
+T0159,Cargador USB-C|Protector de pantalla|Smartphone
+T0160,Cable HDMI|Consola|Control adicional|Hub USB-C
+T0161,Cable Ethernet|Router Wi-Fi
+T0162,Cámara digital|Tarjeta microSD
+T0163,Audífonos Bluetooth|Funda|Smartphone
+T0164,Barra de sonido|Cable HDMI|Smart TV
+T0165,Cargador USB-C|Funda|Smartphone
+T0166,Cable HDMI|Consola|Control adicional
+T0167,Audífonos Bluetooth|Consola|Funda
+T0168,Cargador USB-C|Funda|Smartphone
+T0169,Hub USB-C|Laptop|Monitor|Mouse inalámbrico
+T0170,Hub USB-C|Laptop|Mouse inalámbrico|Teclado inalámbrico
+T0171,Audífonos Bluetooth|Consola
+T0172,Cámara digital|Tarjeta microSD
+T0173,Hub USB-C|Laptop|Monitor|Mouse inalámbrico
+T0174,Cable Ethernet|Repetidor Wi-Fi|Router Wi-Fi
+T0175,Funda|Protector de pantalla|Smartphone
+T0176,Barra de sonido|Cable HDMI|Teclado inalámbrico
+T0177,Consola|Control adicional
+T0178,Audífonos Bluetooth|Cable HDMI|Consola
+T0179,Cámara digital|Tarjeta microSD|Trípode
+T0180,Cargador USB-C|Hub USB-C
+T0181,Repetidor Wi-Fi
+T0182,Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0183,Cámara digital|Trípode
+T0184,Cable HDMI|Smart TV
+T0185,Cable Ethernet|Router Wi-Fi
+T0186,Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0187,Audífonos Bluetooth|Cargador USB-C|Funda|Protector de pantalla|Smartphone|Tarjeta microSD
+T0188,Hub USB-C|Laptop|Monitor|Mouse inalámbrico
+T0189,Smartphone
+T0190,Cargador USB-C|Protector de pantalla|Smartphone
+T0191,Cable Ethernet|Repetidor Wi-Fi|Router Wi-Fi
+T0192,Audífonos Bluetooth|Funda|Protector de pantalla|Smartphone
+T0193,Cámara digital|Tarjeta microSD
+T0194,Barra de sonido|Cable HDMI|Smart TV
+T0195,Cable Ethernet|Repetidor Wi-Fi|Router Wi-Fi
+T0196,Laptop|Mouse inalámbrico
+T0197,Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0198,Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0199,Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0200,Hub USB-C|Laptop|Mouse inalámbrico
+T0201,Smart TV
+T0202,Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0203,Cámara digital|Tarjeta microSD
+T0204,Cámara digital|Tarjeta microSD
+T0205,Cable HDMI|Control adicional
+T0206,Cable HDMI|Consola|Control adicional
+T0207,Cámara digital|Tarjeta microSD|Trípode
+T0208,Funda|Smartphone
+T0209,Cable Ethernet|Repetidor Wi-Fi|Router Wi-Fi|Smart TV
+T0210,Control adicional
+T0211,Barra de sonido|Smart TV|Soporte de pared
+T0212,Cable HDMI|Smart TV|Soporte de pared
+T0213,Monitor|Teclado inalámbrico
+T0214,Audífonos Bluetooth|Cable HDMI|Consola
+T0215,Cargador USB-C|Protector de pantalla|Smartphone
+T0216,Cámara digital|Tarjeta microSD
+T0217,Funda|Smartphone
+T0218,Cámara digital|Tarjeta microSD
+T0219,Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0220,Cámara digital
+T0221,Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0222,Cable HDMI|Smart TV|Soporte de pared
+T0223,Barra de sonido|Cable HDMI|Consola|Smart TV
+T0224,Cargador USB-C|Funda|Smartphone
+T0225,Repetidor Wi-Fi|Router Wi-Fi
+T0226,Cable Ethernet|Cable HDMI|Smart TV
+T0227,Cable HDMI|Consola|Control adicional
+T0228,Laptop|Monitor|Mouse inalámbrico
+T0229,Repetidor Wi-Fi|Router Wi-Fi
+T0230,Cable Ethernet|Repetidor Wi-Fi|Router Wi-Fi
+T0231,Cable Ethernet|Router Wi-Fi
+T0232,Cable Ethernet|Router Wi-Fi
+T0233,Funda
+T0234,Cable HDMI|Smart TV|Soporte de pared
+T0235,Audífonos Bluetooth|Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0236,Laptop|Mouse inalámbrico|Teclado inalámbrico
+T0237,Cámara digital|Tarjeta microSD|Trípode
+T0238,Laptop|Monitor|Mouse inalámbrico
+T0239,Funda|Protector de pantalla|Smartphone
+T0240,Cámara digital|Tarjeta microSD|Trípode
+T0241,Audífonos Bluetooth|Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0242,Hub USB-C|Laptop|Monitor|Mouse inalámbrico
+T0243,Hub USB-C|Laptop|Monitor|Mouse inalámbrico
+T0244,Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0245,Hub USB-C|Laptop
+T0246,Hub USB-C|Monitor|Mouse inalámbrico
+T0247,Laptop|Mouse inalámbrico
+T0248,Hub USB-C|Laptop|Monitor|Mouse inalámbrico
+T0249,Cable HDMI|Smart TV
+T0250,Hub USB-C|Laptop|Mouse inalámbrico|Teclado inalámbrico
+T0251,Hub USB-C|Laptop|Monitor|Mouse inalámbrico|Teclado inalámbrico
+T0252,Barra de sonido|Soporte de pared
+T0253,Cámara digital|Trípode
+T0254,Hub USB-C|Laptop|Mouse inalámbrico
+T0255,Control adicional
+T0256,Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0257,Cargador USB-C
+T0258,Monitor|Mouse inalámbrico|Teclado inalámbrico
+T0259,Cámara digital|Tarjeta microSD
+T0260,Tarjeta microSD|Trípode
+T0261,Consola|Control adicional
+T0262,Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0263,Cámara digital|Tarjeta microSD
+T0264,Audífonos Bluetooth|Cargador USB-C|Protector de pantalla|Smartphone
+T0265,Barra de sonido|Cable HDMI|Monitor|Smart TV
+T0266,Hub USB-C|Laptop|Monitor|Mouse inalámbrico|Smart TV|Teclado inalámbrico
+T0267,Barra de sonido|Cable HDMI|Smart TV|Soporte de pared
+T0268,Hub USB-C
+T0269,Smart TV
+T0270,Hub USB-C|Laptop|Mouse inalámbrico
+T0271,Audífonos Bluetooth|Cable HDMI|Consola|Control adicional
+T0272,Cable Ethernet|Router Wi-Fi
+T0273,Cable Ethernet|Repetidor Wi-Fi|Router Wi-Fi
+T0274,Cámara digital|Tarjeta microSD|Trípode
+T0275,Consola
+T0276,Hub USB-C|Laptop|Monitor|Mouse inalámbrico
+T0277,Laptop|Mouse inalámbrico
+T0278,Audífonos Bluetooth|Cargador USB-C|Funda|Smartphone
+T0279,Cable HDMI|Smart TV
+T0280,Cable HDMI|Consola|Control adicional
+T0281,Cable Ethernet|Router Wi-Fi
+T0282,Cámara digital|Laptop|Tarjeta microSD|Trípode
+T0283,Laptop|Mouse inalámbrico
+T0284,Funda|Protector de pantalla|Smartphone
+T0285,Hub USB-C|Laptop|Mouse inalámbrico
+T0286,Barra de sonido|Cable HDMI|Smart TV
+T0287,Cable HDMI|Consola|Control adicional
+T0288,Cámara digital|Trípode
+T0289,Cable Ethernet|Router Wi-Fi
+T0290,Audífonos Bluetooth|Barra de sonido|Cable HDMI|Smart TV|Soporte de pared
+T0291,Consola|Control adicional
+T0292,Hub USB-C|Laptop|Monitor|Teclado inalámbrico
+T0293,Audífonos Bluetooth|Cargador USB-C|Funda|Protector de pantalla|Router Wi-Fi|Smartphone
+T0294,Cámara digital|Tarjeta microSD|Trípode
+T0295,Consola|Protector de pantalla
+T0296,Audífonos Bluetooth|Cargador USB-C|Funda|Smartphone
+T0297,Funda|Smartphone
+T0298,Laptop|Mouse inalámbrico
+T0299,Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0300,Hub USB-C|Laptop|Monitor|Mouse inalámbrico|Teclado inalámbrico
+T0301,Cable HDMI|Consola|Control adicional
+T0302,Hub USB-C|Laptop|Monitor|Mouse inalámbrico|Teclado inalámbrico
+T0303,Audífonos Bluetooth|Cargador USB-C|Funda|Smartphone
+T0304,Hub USB-C|Monitor|Mouse inalámbrico
+T0305,Audífonos Bluetooth|Protector de pantalla|Smartphone
+T0306,Barra de sonido|Cable HDMI|Smart TV|Soporte de pared
+T0307,Hub USB-C|Laptop|Mouse inalámbrico
+T0308,Barra de sonido|Cable HDMI|Smart TV
+T0309,Cable HDMI|Consola|Control adicional
+T0310,Cargador USB-C|Protector de pantalla|Smartphone
+T0311,Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0312,Cargador USB-C|Funda|Smartphone
+T0313,Laptop
+T0314,Audífonos Bluetooth|Cable HDMI|Smart TV|Soporte de pared
+T0315,Protector de pantalla|Smartphone
+T0316,Audífonos Bluetooth|Cargador USB-C|Funda|Smartphone
+T0317,Consola|Control adicional
+T0318,Router Wi-Fi|Smart TV|Soporte de pared
+T0319,Cable HDMI|Smart TV
+T0320,Cámara digital|Tarjeta microSD|Trípode
+T0321,Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0322,Audífonos Bluetooth|Funda|Smartphone
+T0323,Audífonos Bluetooth|Funda|Smartphone
+T0324,Hub USB-C|Laptop|Monitor|Mouse inalámbrico
+T0325,Hub USB-C|Laptop|Mouse inalámbrico|Teclado inalámbrico|Trípode
+T0326,Hub USB-C|Laptop
+T0327,Barra de sonido|Cable HDMI|Soporte de pared
+T0328,Cámara digital
+T0329,Hub USB-C|Laptop
+T0330,Cable Ethernet|Hub USB-C|Laptop
+T0331,Funda|Protector de pantalla|Smartphone
+T0332,Cargador USB-C|Protector de pantalla|Smartphone
+T0333,Laptop|Mouse inalámbrico
+T0334,Laptop
+T0335,Cámara digital|Tarjeta microSD|Trípode
+T0336,Smart TV|Soporte de pared
+T0337,Hub USB-C|Laptop|Monitor|Mouse inalámbrico
+T0338,Cámara digital|Teclado inalámbrico|Trípode
+T0339,Cámara digital
+T0340,Cargador USB-C|Smartphone
+T0341,Smart TV|Soporte de pared
+T0342,Laptop|Monitor|Mouse inalámbrico
+T0343,Audífonos Bluetooth|Cargador USB-C|Cámara digital|Funda|Smartphone
+T0344,Audífonos Bluetooth|Funda|Protector de pantalla|Smartphone
+T0345,Cable HDMI|Consola|Control adicional
+T0346,Hub USB-C|Laptop|Monitor|Mouse inalámbrico|Teclado inalámbrico
+T0347,Funda|Protector de pantalla|Smartphone
+T0348,Cargador USB-C|Funda|Mouse inalámbrico|Protector de pantalla
+T0349,Barra de sonido|Cable HDMI|Funda|Smart TV
+T0350,Consola|Control adicional
+T0351,Mouse inalámbrico
+T0352,Consola|Control adicional
+T0353,Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0354,Cámara digital|Tarjeta microSD
+T0355,Smart TV|Soporte de pared
+T0356,Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0357,Consola|Control adicional
+T0358,Audífonos Bluetooth|Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0359,Cable HDMI|Cámara digital|Trípode
+T0360,Audífonos Bluetooth|Cable HDMI|Control adicional
+T0361,Consola|Control adicional
+T0362,Cable Ethernet|Repetidor Wi-Fi|Router Wi-Fi
+T0363,Audífonos Bluetooth|Funda|Protector de pantalla|Smartphone|Teclado inalámbrico
+T0364,Cargador USB-C|Funda|Smartphone
+T0365,Hub USB-C|Laptop
+T0366,Consola|Control adicional|Repetidor Wi-Fi
+T0367,Hub USB-C|Monitor|Mouse inalámbrico
+T0368,Cámara digital|Tarjeta microSD|Trípode
+T0369,Cable HDMI|Consola|Control adicional|Smartphone
+T0370,Audífonos Bluetooth|Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0371,Hub USB-C|Laptop|Mouse inalámbrico
+T0372,Audífonos Bluetooth|Funda|Protector de pantalla
+T0373,Cable HDMI|Smart TV
+T0374,Cámara digital|Tarjeta microSD|Trípode
+T0375,Laptop|Monitor|Mouse inalámbrico|Teclado inalámbrico
+T0376,Barra de sonido|Cable HDMI|Smart TV
+T0377,Hub USB-C|Smart TV
+T0378,Audífonos Bluetooth|Repetidor Wi-Fi|Router Wi-Fi
+T0379,Cámara digital|Tarjeta microSD|Trípode
+T0380,Hub USB-C|Laptop|Mouse inalámbrico
+T0381,Laptop|Monitor|Mouse inalámbrico
+T0382,Laptop|Mouse inalámbrico
+T0383,Cable Ethernet|Funda|Protector de pantalla|Smartphone
+T0384,Router Wi-Fi
+T0385,Laptop|Mouse inalámbrico
+T0386,Cable Ethernet|Repetidor Wi-Fi|Router Wi-Fi|Trípode
+T0387,Funda|Hub USB-C|Laptop|Monitor|Mouse inalámbrico
+T0388,Cable HDMI|Consola|Control adicional|Soporte de pared
+T0389,Audífonos Bluetooth|Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0390,Cable Ethernet|Repetidor Wi-Fi|Router Wi-Fi
+T0391,Monitor
+T0392,Smart TV|Soporte de pared
+T0393,Funda|Protector de pantalla|Smartphone
+T0394,Barra de sonido|Cable HDMI|Smart TV|Soporte de pared
+T0395,Consola|Control adicional
+T0396,Hub USB-C|Laptop|Monitor
+T0397,Barra de sonido|Smart TV|Soporte de pared
+T0398,Cargador USB-C|Funda|Protector de pantalla|Smartphone
+T0399,Cable HDMI|Mouse inalámbrico
+T0400,Cable HDMI|Smart TV|Soporte de pared

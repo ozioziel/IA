@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sala"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1.15">
+
+        <com.proyecto.senas.VistaCamara
+            android:id="@+id/vista"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <TextView
+            android:id="@+id/estado"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_margin="12dp"
+            android:accessibilityLiveRegion="polite"
+            android:background="@drawable/fondo_estado"
+            android:fontFamily="@font/hiper_bold"
+            android:gravity="center"
+            android:paddingStart="14dp"
+            android:paddingTop="9dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="9dp"
+            android:text="@string/preparando_senas"
+            android:textColor="@color/tinta_estado"
+            android:textSize="15sp" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/panel"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <ScrollView
+            android:id="@+id/lista"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="bottom"
+                android:orientation="vertical"
+                android:paddingTop="10dp"
+                android:paddingBottom="6dp">
+
+                <TextView
+                    android:id="@+id/vacio"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lineSpacingMultiplier="1.2"
+                    android:text="@string/vacio"
+                    android:textColor="@color/tenue"
+                    android:textSize="18sp" />
+
+                <LinearLayout
+                    android:id="@+id/mensajes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityLiveRegion="polite"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </ScrollView>
+
+        <TextView
+            android:id="@+id/parcial"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="start"
+            android:minHeight="26dp"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:singleLine="true"
+            android:textColor="@color/tenue"
+            android:textSize="17sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="10dp">
+
+            <TextView
+                android:id="@+id/boton_escuchar"
+                style="@style/Boton"
+                android:drawableTop="@drawable/ic_microfono"
+                android:text="@string/escuchar" />
+
+            <TextView
+                android:id="@+id/boton_camara"
+                style="@style/Boton"
+                android:drawableTop="@drawable/ic_camara"
+                android:text="@string/cambiar_camara" />
+
+            <TextView
+                android:id="@+id/boton_vr"
+                style="@style/Boton"
+                android:drawableTop="@drawable/ic_vr"
+                android:text="@string/modo_vr" />
+
+            <TextView
+                android:id="@+id/boton_ajustes"
+                style="@style/Boton"
+                android:drawableTop="@drawable/ic_ajustes"
+                android:text="@string/ajustes" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

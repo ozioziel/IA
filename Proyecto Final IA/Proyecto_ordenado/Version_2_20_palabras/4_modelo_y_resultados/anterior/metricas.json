@@ -1,0 +1,281 @@
+{
+  "prueba": {
+    "accuracy": 0.888,
+    "balanced_accuracy": 0.8868433037550686,
+    "precision_macro": 0.8867694805194806,
+    "recall_macro": 0.8868433037550686,
+    "f1_macro": 0.8856523980212134,
+    "f1_weighted": 0.8873515612046347
+  },
+  "validacion_cruzada": {
+    "Red neuronal sigmoide (propia)": {
+      "accuracy": 0.8793565683646113,
+      "balanced_accuracy": 0.88005980861244,
+      "precision_macro": 0.8840406963700811,
+      "recall_macro": 0.88005980861244,
+      "f1_macro": 0.8797668367413234,
+      "f1_weighted": 0.8790762689705964,
+      "tiempo_entrenamiento_s": 19.629921865463256,
+      "tiempo_inferencia_ms_por_video": 0.04880869356620727
+    },
+    "MLP scikit-learn (logística)": {
+      "accuracy": 0.8793565683646113,
+      "balanced_accuracy": 0.8804186602870813,
+      "precision_macro": 0.8808903693056169,
+      "recall_macro": 0.8804186602870813,
+      "f1_macro": 0.8793958970454231,
+      "f1_weighted": 0.8786636551322952,
+      "tiempo_entrenamiento_s": 7.737012910842895,
+      "tiempo_inferencia_ms_por_video": 0.048166305705625315
+    },
+    "Red neuronal sigmoide (propia) (optimizado)": {
+      "accuracy": 0.8739946380697051,
+      "balanced_accuracy": 0.8752870813397129,
+      "precision_macro": 0.8794468094255246,
+      "recall_macro": 0.8752870813397129,
+      "f1_macro": 0.8748795370132975,
+      "f1_weighted": 0.8736585206267814,
+      "tiempo_entrenamiento_s": 33.516254568099974,
+      "tiempo_inferencia_ms_por_video": 0.050583090283595845
+    },
+    "MLP scikit-learn (optimizado)": {
+      "accuracy": 0.871313672922252,
+      "balanced_accuracy": 0.8722315257841574,
+      "precision_macro": 0.8755588224125376,
+      "recall_macro": 0.8722315257841574,
+      "f1_macro": 0.8710778781195145,
+      "f1_weighted": 0.8701197142816159,
+      "tiempo_entrenamiento_s": 6.060875654220581,
+      "tiempo_inferencia_ms_por_video": 0.03846273345538183
+    },
+    "Random Forest (optimizado)": {
+      "accuracy": 0.8579088471849866,
+      "balanced_accuracy": 0.8586204146730463,
+      "precision_macro": 0.8681914558348129,
+      "recall_macro": 0.8586204146730463,
+      "f1_macro": 0.8581585743766853,
+      "f1_weighted": 0.8566039667287215,
+      "tiempo_entrenamiento_s": 32.199559116363524,
+      "tiempo_inferencia_ms_por_video": 0.315517906209419
+    },
+    "SVM (optimizado)": {
+      "accuracy": 0.8552278820375335,
+      "balanced_accuracy": 0.8560034556087188,
+      "precision_macro": 0.8607308927026418,
+      "recall_macro": 0.8560034556087188,
+      "f1_macro": 0.8563609349808526,
+      "f1_weighted": 0.8549801044052489,
+      "tiempo_entrenamiento_s": 2.8745798587799074,
+      "tiempo_inferencia_ms_por_video": 1.1179715634670717
+    },
+    "MLP scikit-learn (ReLU)": {
+      "accuracy": 0.8525469168900804,
+      "balanced_accuracy": 0.85386230728336,
+      "precision_macro": 0.8590706797072898,
+      "recall_macro": 0.85386230728336,
+      "f1_macro": 0.8549626373483685,
+      "f1_weighted": 0.8537554652729396,
+      "tiempo_entrenamiento_s": 2.4559926986694336,
+      "tiempo_inferencia_ms_por_video": 0.040214119264331646
+    },
+    "Random Forest": {
+      "accuracy": 0.8525469168900804,
+      "balanced_accuracy": 0.8540085061137693,
+      "precision_macro": 0.8585477059490219,
+      "recall_macro": 0.8540085061137693,
+      "f1_macro": 0.8530250156102493,
+      "f1_weighted": 0.8508186690970595,
+      "tiempo_entrenamiento_s": 6.042360639572143,
+      "tiempo_inferencia_ms_por_video": 1.683115000379629
+    },
+    "PCA(50) + SVM": {
+      "accuracy": 0.8418230563002681,
+      "balanced_accuracy": 0.8438118022328549,
+      "precision_macro": 0.8526378267415419,
+      "recall_macro": 0.8438118022328549,
+      "f1_macro": 0.845220592192951,
+      "f1_weighted": 0.8431809884888494,
+      "tiempo_entrenamiento_s": 0.29904470443725584,
+      "tiempo_inferencia_ms_por_video": 0.2226356526801797
+    },
+    "SVM (RBF)": {
+      "accuracy": 0.8364611260053619,
+      "balanced_accuracy": 0.8379930887825624,
+      "precision_macro": 0.8464837170913022,
+      "recall_macro": 0.8379930887825624,
+      "f1_macro": 0.8397000520898873,
+      "f1_weighted": 0.8381055879421405,
+      "tiempo_entrenamiento_s": 1.264445161819458,
+      "tiempo_inferencia_ms_por_video": 1.9277484423353588
+    },
+    "PCA(100) + SVM": {
+      "accuracy": 0.8337801608579088,
+      "balanced_accuracy": 0.8354930887825626,
+      "precision_macro": 0.8422601931279411,
+      "recall_macro": 0.8354930887825626,
+      "f1_macro": 0.8365983410165203,
+      "f1_weighted": 0.8347994773768553,
+      "tiempo_entrenamiento_s": 0.42762022018432616,
+      "tiempo_inferencia_ms_por_video": 0.24741584430111638
+    },
+    "Perceptrón": {
+      "accuracy": 0.806970509383378,
+      "balanced_accuracy": 0.808044922913344,
+      "precision_macro": 0.8101237728559711,
+      "recall_macro": 0.808044922913344,
+      "f1_macro": 0.8061119675946378,
+      "f1_weighted": 0.8054551345217527,
+      "tiempo_entrenamiento_s": 1.513664436340332,
+      "tiempo_inferencia_ms_por_video": 0.05431277502637766
+    },
+    "KNN (optimizado)": {
+      "accuracy": 0.8096514745308311,
+      "balanced_accuracy": 0.8105887825624668,
+      "precision_macro": 0.8221746970405942,
+      "recall_macro": 0.8105887825624668,
+      "f1_macro": 0.8044341537085626,
+      "f1_weighted": 0.8036654479754187,
+      "tiempo_entrenamiento_s": 0.059244728088378905,
+      "tiempo_inferencia_ms_por_video": 4.383263575167822
+    },
+    "PCA(20) + SVM": {
+      "accuracy": 0.7855227882037533,
+      "balanced_accuracy": 0.7877099946836787,
+      "precision_macro": 0.7931723090720769,
+      "recall_macro": 0.7877099946836787,
+      "f1_macro": 0.7881269399303454,
+      "f1_weighted": 0.7856572821699526,
+      "tiempo_entrenamiento_s": 0.21415576934814454,
+      "tiempo_inferencia_ms_por_video": 0.20010413816723044
+    },
+    "KNN con StandardScaler (k=5)": {
+      "accuracy": 0.7828418230563002,
+      "balanced_accuracy": 0.7832854864433811,
+      "precision_macro": 0.7904908434769788,
+      "recall_macro": 0.7832854864433811,
+      "f1_macro": 0.7802026742638857,
+      "f1_weighted": 0.7793291889418339,
+      "tiempo_entrenamiento_s": 0.07319025993347168,
+      "tiempo_inferencia_ms_por_video": 0.3490479957641929
+    },
+    "KNN sin escalar (k=5)": {
+      "accuracy": 0.7453083109919572,
+      "balanced_accuracy": 0.745699096225412,
+      "precision_macro": 0.7473413525758728,
+      "recall_macro": 0.745699096225412,
+      "f1_macro": 0.7364225991154388,
+      "f1_weighted": 0.7352929596906257,
+      "tiempo_entrenamiento_s": 0.0068871498107910155,
+      "tiempo_inferencia_ms_por_video": 0.8191551024408826
+    },
+    "Árbol de decisión (optimizado)": {
+      "accuracy": 0.6997319034852547,
+      "balanced_accuracy": 0.699587985114301,
+      "precision_macro": 0.7147067613329223,
+      "recall_macro": 0.699587985114301,
+      "f1_macro": 0.7042602377596513,
+      "f1_weighted": 0.7045599446641978,
+      "tiempo_entrenamiento_s": 2.880761480331421,
+      "tiempo_inferencia_ms_por_video": 0.01074225908949292
+    },
+    "Árbol de decisión": {
+      "accuracy": 0.6916890080428955,
+      "balanced_accuracy": 0.6918912812333864,
+      "precision_macro": 0.6965190524410304,
+      "recall_macro": 0.6918912812333864,
+      "f1_macro": 0.6914797257521716,
+      "f1_weighted": 0.6921604293943041,
+      "tiempo_entrenamiento_s": 3.035056447982788,
+      "tiempo_inferencia_ms_por_video": 0.0075047521105400675
+    },
+    "Naive Bayes (optimizado)": {
+      "accuracy": 0.6434316353887399,
+      "balanced_accuracy": 0.6422846889952153,
+      "precision_macro": 0.6864186313872764,
+      "recall_macro": 0.6422846889952153,
+      "f1_macro": 0.6268797936557666,
+      "f1_weighted": 0.6273768241673208,
+      "tiempo_entrenamiento_s": 0.02093348503112793,
+      "tiempo_inferencia_ms_por_video": 0.5496794672498115
+    },
+    "Naive Bayes Gaussiano": {
+      "accuracy": 0.46648793565683644,
+      "balanced_accuracy": 0.4616121743753322,
+      "precision_macro": 0.49838887445543784,
+      "recall_macro": 0.4616121743753322,
+      "f1_macro": 0.42387270452325143,
+      "f1_weighted": 0.4267986948924572,
+      "tiempo_entrenamiento_s": 0.027063703536987303,
+      "tiempo_inferencia_ms_por_video": 0.5593651421268249
+    },
+    "Dummy (más frecuente)": {
+      "accuracy": 0.058981233243967826,
+      "balanced_accuracy": 0.05,
+      "precision_macro": 0.0029490616621983914,
+      "recall_macro": 0.05,
+      "f1_macro": 0.005569620253164557,
+      "f1_weighted": 0.006570061424644517,
+      "tiempo_entrenamiento_s": 0.0050639152526855465,
+      "tiempo_inferencia_ms_por_video": 0.0
+    }
+  },
+  "prueba_todos_los_modelos": {
+    "Red neuronal sigmoide (propia)": {
+      "accuracy": 0.908,
+      "balanced_accuracy": 0.9050092064797945,
+      "precision_macro": 0.9045246909952791,
+      "recall_macro": 0.9050092064797945,
+      "f1_macro": 0.9028178880808302,
+      "f1_weighted": 0.9061195502104649
+    },
+    "SVM": {
+      "accuracy": 0.892,
+      "balanced_accuracy": 0.8889377779083661,
+      "precision_macro": 0.887427294927295,
+      "recall_macro": 0.8889377779083661,
+      "f1_macro": 0.886526033797398,
+      "f1_weighted": 0.8892910857480573
+    },
+    "MLP scikit-learn": {
+      "accuracy": 0.888,
+      "balanced_accuracy": 0.8868433037550686,
+      "precision_macro": 0.8867694805194806,
+      "recall_macro": 0.8868433037550686,
+      "f1_macro": 0.8856523980212134,
+      "f1_weighted": 0.8873515612046347
+    },
+    "Random Forest": {
+      "accuracy": 0.88,
+      "balanced_accuracy": 0.8783708938120706,
+      "precision_macro": 0.8825606544298494,
+      "recall_macro": 0.8783708938120706,
+      "f1_macro": 0.8738696574211448,
+      "f1_weighted": 0.8739358235052513
+    },
+    "KNN": {
+      "accuracy": 0.816,
+      "balanced_accuracy": 0.8100550429962196,
+      "precision_macro": 0.8233468002585649,
+      "recall_macro": 0.8100550429962196,
+      "f1_macro": 0.8036974011010525,
+      "f1_weighted": 0.8095759303450477
+    },
+    "Árbol de decisión": {
+      "accuracy": 0.74,
+      "balanced_accuracy": 0.7440287653522948,
+      "precision_macro": 0.7598601475923458,
+      "recall_macro": 0.7440287653522948,
+      "f1_macro": 0.7463299867645821,
+      "f1_weighted": 0.7423216109888224
+    },
+    "Naive Bayes": {
+      "accuracy": 0.656,
+      "balanced_accuracy": 0.6449560243677891,
+      "precision_macro": 0.7056372376915669,
+      "recall_macro": 0.6449560243677891,
+      "f1_macro": 0.6190591277047426,
+      "f1_weighted": 0.6311754765794285
+    }
+  },
+  "tiempo_inferencia_ms_por_video": 0.08534908294677734
+}

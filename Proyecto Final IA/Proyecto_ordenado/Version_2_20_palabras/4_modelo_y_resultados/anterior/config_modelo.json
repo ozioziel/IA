@@ -1,0 +1,52 @@
+{
+  "modelo": "MLP scikit-learn",
+  "tipo": "Pipeline",
+  "hiperparametros": {
+    "modelo__learning_rate_init": 0.001,
+    "modelo__hidden_layer_sizes": [
+      64
+    ],
+    "modelo__alpha": 0.0001,
+    "modelo__activation": "logistic"
+  },
+  "clases_en_orden": [
+    "AFTERNOON",
+    "BYE",
+    "ENGINEER",
+    "GOOD",
+    "HELLO",
+    "HELP",
+    "HOW1",
+    "ME",
+    "MORNING",
+    "NEED",
+    "NIGHT1",
+    "NO",
+    "PLEASE",
+    "SORRY",
+    "STUDENT",
+    "THANKYOU",
+    "UNDERSTAND",
+    "UNIVERSITY",
+    "YES",
+    "YOU"
+  ],
+  "umbral_confianza": 0.8,
+  "min_fotogramas_con_mano": 8,
+  "fotogramas_entrada": 30,
+  "fotogramas_tras_recorte": 16,
+  "margen_recorte": 2,
+  "max_hueco_interpolado": 3,
+  "aumento_datos": {
+    "variantes_por_video": 4,
+    "solo_entrenamiento": true
+  },
+  "entrenado_con": "train + val oficiales de ASL Citizen (20 palabras) + variantes aumentadas",
+  "versiones": {
+    "python": "3.10.0",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.7.2",
+    "pandas": "2.3.3",
+    "joblib": "1.6.0"
+  }
+}

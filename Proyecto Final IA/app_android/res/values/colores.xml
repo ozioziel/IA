@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mundo: cabina de subtitulado en penumbra. Amarillo = lo que dicen las manos. Marfil = lo que dice la voz. -->
+<resources>
+    <color name="sala">#14110F</color>
+    <color name="panel">#1F1A16</color>
+    <color name="linea">#3A322B</color>
+    <color name="manos">#FFD23F</color>
+    <color name="voz">#F4EDE0</color>
+    <color name="tenue">#B9AC9B</color>
+    <color name="fondo_subtitulo">#CC14110F</color>
+</resources>

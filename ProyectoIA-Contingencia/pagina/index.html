@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SonicMood</title>
+<meta name="claude:search" content="Página del proyecto SonicMood: reconocimiento de cuatro emociones musicales (Euforia, Tensión, Melancolía y Serenidad) con el dataset DEAM. Muestra un mapa de cuadrantes a todo color por el que se mueve una canción real, los datos, el proceso, los hallazgos y los pasos para entrenar en Colab. Permite cargar el archivo metricas.json para ver los resultados del modelo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Syne:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--suelo:light-dark(#fff,#13100d);--tinta:light-dark(#17120e,#f6f1ea);--tinta2:light-dark(#5c534b,#b9aea2);--linea:light-dark(#ddd5cc,#3a332c);
+--eu:#EAB308;--te:#EF4444;--me:#3B82F6;--se:#22C55E;--neutro:#9CA3AF;--oscuro:#17120e;--mezcla:#EAB308;
+--suave:cubic-bezier(.2,.9,.25,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--suelo);color:var(--tinta);font:17px/1.55 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.nombre,.cifra{font-family:'Syne','Hanken Grotesk',sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,7vw,76px);letter-spacing:-.03em}
+h2{font-size:clamp(30px,4.4vw,50px);letter-spacing:-.02em;max-width:20ch}
+h3{font-size:20px;line-height:1.2}
+p{margin:0;max-width:66ch}
+a{color:inherit}
+.ancho{width:min(1240px,100% - 40px);margin-inline:auto}
+section{padding:clamp(56px,8vw,104px) 0}
+.intro{margin-top:16px;color:var(--tinta2)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.saltar{position:absolute;left:-999px}.saltar:focus{left:12px;top:12px;background:var(--oscuro);color:#fff;padding:10px 14px;z-index:9}
+
+/* Portada: la banda toma el color mezclado de la canción */
+.banda{background:var(--mezcla);color:var(--oscuro)}
+nav{display:flex;gap:4px 22px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+nav a{flex:none;font-weight:600;font-size:15px;text-decoration:none;padding:10px 0;min-height:44px}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.titulo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 48px;align-items:end;padding:10px 0 24px}
+.titulo p{max-width:52ch;font-size:18px;line-height:1.45}
+.mapa{position:relative;height:clamp(340px,56vh,600px);display:grid;grid-template:1fr 1fr/1fr 1fr;color:var(--oscuro);overflow:hidden}
+.mapa>div{padding:clamp(14px,2.4vw,30px);display:flex;flex-direction:column}
+.mapa>div:nth-child(1){background:var(--te)}.mapa>div:nth-child(2){background:var(--eu);align-items:flex-end;text-align:right}
+.mapa>div:nth-child(3){background:var(--me);justify-content:flex-end}.mapa>div:nth-child(4){background:var(--se);justify-content:flex-end;align-items:flex-end;text-align:right}
+.nombre{font-size:clamp(21px,4.6vw,56px);letter-spacing:-.03em}
+.mapa small{font-size:15px;line-height:1.3;font-weight:600}
+.mapa svg{position:absolute;inset:0;width:100%;height:100%}
+.control{background:var(--oscuro);color:#f6f1ea;padding:16px 0 20px}
+.fila{display:flex;gap:12px 18px;align-items:center;flex-wrap:wrap}
+button,select,.archivo{font:600 16px/1.2 'Hanken Grotesk',sans-serif;min-height:46px;border-radius:999px;border:2px solid currentColor;background:none;color:inherit;padding:10px 20px;cursor:pointer;transition:transform .2s var(--suave),background-color .2s}
+button:hover,.archivo:hover{transform:translateY(-2px)}button:active,.archivo:active{transform:scale(.97)}
+#play{background:#f6f1ea;color:var(--oscuro);border-color:#f6f1ea;min-width:112px}
+select{max-width:100%;border-radius:14px}select option{color:#17120e;background:#fff}
+.estado{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:600}
+.estado i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.tira{position:relative;margin-top:16px;height:34px}
+.tira canvas{width:100%;height:100%;display:block;border-radius:6px}
+input[type=range]{-webkit-appearance:none;appearance:none;background:none;width:100%;margin:0;height:44px;cursor:pointer;font-size:16px}
+.tira input{position:absolute;inset:-5px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:44px;border-radius:6px;background:#fff;border:3px solid #17120e;box-shadow:0 0 0 2px #fff}
+input[type=range]::-moz-range-thumb{width:8px;height:38px;border-radius:6px;background:#fff;border:3px solid #17120e;box-shadow:0 0 0 2px #fff}
+.nota{font-size:14px;line-height:1.45;margin-top:12px;opacity:.82;max-width:90ch}
+
+/* Datos */
+.reparto{display:flex;gap:3px;height:clamp(150px,20vw,230px);margin-top:36px}
+.reparto div{color:var(--oscuro);padding:14px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.reparto b{font:800 clamp(20px,3.6vw,46px)/1 'Syne',sans-serif;font-variant-numeric:tabular-nums}
+.reparto span{font-weight:700;font-size:clamp(13px,1.3vw,17px)}
+.cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:40px}
+.cifra{font-size:clamp(28px,3.4vw,44px);display:block;font-variant-numeric:tabular-nums}
+.cifras p{color:var(--tinta2);font-size:16px;margin-top:6px}
+
+/* Ventana */
+.tono{background:light-dark(#17120e,#f6f1ea);color:light-dark(#f6f1ea,#17120e)}
+.tono .intro,.tono .etiqueta{color:light-dark(#cfc5ba,#50473f)}
+.opciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px;align-items:center}
+.opciones button[aria-pressed=true]{background:light-dark(#f6f1ea,#17120e);color:light-dark(#17120e,#f6f1ea)}
+.escena{margin-top:26px}
+.linea{position:relative;height:130px}
+.ondas{position:absolute;inset:0 0 34px;display:flex;gap:2px;align-items:center}
+.ondas i{flex:1;border-radius:2px;background:currentColor;opacity:.28}.ondas i.si{opacity:1}
+.anot{position:absolute;inset:auto 0 0;height:24px;display:flex}.anot i{flex:1}
+#instante{margin-left:25%;width:75%}/* la franja va de 0 a 60 s y las anotaciones empiezan en 15 */
+.marca{position:absolute;top:0;bottom:0;border:3px solid currentColor;border-radius:8px;pointer-events:none}
+.leer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:30px}
+.leer p{font-size:16px;margin-top:6px}
+
+/* Particiones y modelos */
+.barras{display:grid;gap:26px;margin-top:38px}
+.parte{display:grid;grid-template-columns:190px minmax(0,1fr);gap:8px 24px;align-items:center}
+.parte p{font-size:15px;color:var(--tinta2)}
+.apil{display:flex;gap:3px;height:54px;color:var(--oscuro)}
+.apil div{display:grid;place-items:center;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;overflow:hidden}
+.hallazgos{display:grid;gap:0;margin-top:34px}
+.hallazgos li{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);gap:8px 36px;padding:26px 0;border-top:2px solid var(--tinta)}
+ul,ol{list-style:none;margin:0;padding:0}
+.hallazgos b{display:block}
+.modelos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:34px}
+.modelos p{margin-top:8px;color:var(--tinta2);font-size:16px}
+.panel{margin-top:44px;padding:clamp(22px,4vw,44px);background:var(--se);color:var(--oscuro)}
+.panel p{margin-top:10px}
+.archivo{display:inline-flex;align-items:center;margin-top:20px;background:var(--oscuro);color:#fff;border-color:var(--oscuro)}
+.archivo:focus-within{outline:3px solid var(--oscuro);outline-offset:3px}
+.archivo input{position:absolute;opacity:0;width:1px;height:1px}
+.res{display:grid;gap:10px;margin-top:26px}
+.res .f{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr) 62px;gap:14px;align-items:center;font-weight:600;font-size:15px}
+.res .f i{display:block;height:20px;background:var(--oscuro);border-radius:0 4px 4px 0}
+.res .f em{font-style:normal;font-variant-numeric:tabular-nums;text-align:right}
+table{border-collapse:collapse;width:100%;margin-top:30px;font-size:16px}
+th,td{text-align:left;padding:13px 16px 13px 0;border-top:1px solid var(--linea);vertical-align:top}
+thead th{border:0;font-size:14px;color:var(--tinta2);font-weight:600}
+code{font:600 .92em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:36px;color:var(--oscuro)}
+.pasos li{padding:24px 22px 34px}
+.pasos li:nth-child(1){background:var(--eu)}.pasos li:nth-child(2){background:var(--te)}.pasos li:nth-child(3){background:var(--me)}.pasos li:nth-child(4){background:var(--se)}
+.pasos p{margin-top:10px;font-size:16px}
+footer{background:var(--oscuro);color:#f6f1ea;padding:36px 0;font-size:15px}
+footer p{max-width:80ch}
+@media(max-width:860px){.titulo{grid-template-columns:minmax(0,1fr)}.cifras,.leer,.pasos{grid-template-columns:repeat(2,minmax(0,1fr))}.modelos,.hallazgos li,.parte{grid-template-columns:minmax(0,1fr)}.estado{margin-left:0}}
+@media(max-width:520px){body{font-size:16px}.leer,.pasos{grid-template-columns:minmax(0,1fr)}.mapa small{font-size:13px}.reparto{flex-direction:column;height:auto}.reparto div{width:auto!important;flex-direction:row;align-items:center;padding:0 14px}.reparto b{font-size:24px}.ondas{gap:1px}.apil div{font-size:13px}.res .f{grid-template-columns:minmax(0,1fr) 56px}.res .f i{grid-column:1/-1;grid-row:2}
+.stack thead{display:none}.stack tr{display:block;padding-block:10px;border-top:1px solid var(--linea)}.stack td{display:block;border:0;padding:3px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="saltar" href="#datos-deam">Saltar al contenido</a>
+<header>
+  <div class="banda"><div class="ancho">
+    <nav aria-label="Secciones"><a href="#datos-deam">Datos</a><a href="#ventana">Ventanas</a><a href="#particiones">División</a><a href="#hallazgos">Hallazgos</a><a href="#modelos">Modelos</a><a href="#entrenar">Entrenar</a><a href="#historial">Historial</a></nav>
+    <div class="titulo"><h1>SonicMood</h1><p>Un modelo que escucha los últimos segundos de una canción y reconoce su emoción. Cada emoción tiene un color, y el color cambia con la música.</p></div>
+  </div></div>
+  <div class="mapa" id="mapa">
+    <div><span class="nombre">Tensión</span><small>valencia baja, activación alta</small></div>
+    <div><span class="nombre">Euforia</span><small>valencia alta, activación alta</small></div>
+    <div><small>valencia baja, activación baja</small><span class="nombre">Melancolía</span></div>
+    <div><small>valencia alta, activación baja</small><span class="nombre">Serenidad</span></div>
+    <svg id="trazo" aria-hidden="true"></svg>
+  </div>
+  <div class="control"><div class="ancho">
+    <div class="fila"><button id="play" type="button">Pausar</button><label for="cancion">Canción</label><select id="cancion"></select><span class="estado"><i id="punto"></i><span id="lectura"></span></span></div>
+    <div class="tira"><canvas id="franja" aria-hidden="true"></canvas><input id="tiempo" type="range" min="0" value="0" aria-label="Momento de la canción"></div>
+    <p class="nota">El recorrido usa las anotaciones de personas en DEAM, un punto por segundo. Todavía no son predicciones del modelo. La página no reproduce el audio.</p>
+  </div></div>
+</header>
+
+<main>
+<section id="datos-deam"><div class="ancho">
+  <h2>La mitad de los instantes anotados es Euforia</h2>
+  <p class="intro">Usamos DEAM, un dataset de la Universidad de Ginebra donde varias personas calificaron la música cada medio segundo. Con la valencia y la activación construimos cuatro clases.</p>
+  <div class="reparto" id="reparto"></div>
+  <div class="cifras" id="cifras"></div>
+</div></section>
+
+<section id="ventana" class="tono"><div class="ancho">
+  <h2>El modelo solo escucha el pasado</h2>
+  <p class="intro">En una aplicación en tiempo real no existe el segundo siguiente. Por eso cada ejemplo usa el audio anterior al instante que queremos clasificar. Mueve el instante y cambia el tamaño de la ventana.</p>
+  <div class="opciones" id="tamanos" role="group" aria-label="Tamaño de la ventana"></div>
+  <div class="escena">
+    <div class="linea"><div class="ondas" id="ondas" aria-hidden="true"></div><div class="anot" id="anot" aria-hidden="true"></div><div class="marca" id="marca" aria-hidden="true"></div></div>
+    <input id="instante" type="range" min="15" max="60" step="0.5" value="38" aria-label="Instante que se clasifica, en segundos">
+    <p id="explica" aria-live="polite"></p>
+    <p class="nota">Las barras son un dibujo del audio. La franja de color es la emoción anotada de la canción elegida arriba.</p>
+  </div>
+  <div class="leer">
+    <div><h3>Audio</h3><p>Se toman los últimos segundos, en mono y a 22050 Hz.</p></div>
+    <div><h3>43 descriptores</h3><p>Timbre, armonía, energía y ritmo, 30 veces por segundo.</p></div>
+    <div><h3>215 características</h3><p>Media, desviación, mínimo, máximo y variación de cada descriptor en la ventana, sin usar el volumen absoluto.</p></div>
+    <div><h3>4 probabilidades</h3><p>Una por emoción. Con ellas se mezclan los colores.</p></div>
+  </div>
+</div></section>
+
+<section id="particiones"><div class="ancho">
+  <h2>Ningún artista está en dos partes a la vez</h2>
+  <p class="intro">Si un artista estuviera en entrenamiento y en prueba, el modelo podría reconocer su estilo en lugar de la emoción. Agrupamos las canciones por artista y buscamos un reparto equilibrado.</p>
+  <div class="barras" id="barras"></div>
+</div></section>
+
+<section id="hallazgos" style="padding-top:0"><div class="ancho">
+  <h2>Lo que encontramos al revisar los archivos</h2>
+  <ul class="hallazgos">
+    <li><span class="cifra">743</span><p><b>canciones desalineadas</b>Sus características oficiales son de la canción completa, pero las anotaciones son de un fragmento de 45 segundos.</p><p>Calculamos nuestras propias características desde el mismo MP3 que escucharon los anotadores.</p></li>
+    <li><span class="cifra" id="rep"></span><p><b>canciones comparten artista</b>Dividir solo por canción dejaría artistas repetidos entre entrenamiento y prueba.</p><p>Dividimos por artista, también en la validación cruzada.</p></li>
+    <li><span class="cifra">4 pares</span><p><b>con características oficiales idénticas</b>Tienen distinto número de canción y distintas anotaciones.</p><p>No los eliminamos. Cada par queda siempre en la misma parte.</p></li>
+    <li><span class="cifra">1,9%</span><p><b>de las columnas oficiales se puede reproducir</b>En las 3 canciones revisadas, casi ninguna característica calculada con openSMILE coincide con la oficial (correlación mayor a 0,95).</p><p>Creamos un extractor propio, igual para entrenar y para la aplicación.</p></li>
+    <li><span class="cifra" id="neu"></span><p><b>de los instantes está cerca del punto neutral</b>Ahí una diferencia muy pequeña cambia la emoción.</p><p>Los conservamos y los evaluamos por separado en la prueba.</p></li>
+  </ul>
+</div></section>
+
+<section id="modelos" style="padding-top:0"><div class="ancho">
+  <h2>Ocho tipos de modelo compiten con los mismos datos</h2>
+  <p class="intro">Gana el mejor F1 macro en validación. Si hay empate (menos de 0.01), se elige el más rápido. La prueba se usa una sola vez, al final.</p>
+  <div class="modelos">
+    <div><h3>Supervisados</h3><p>Modelo base, Perceptrón, KNN, Naive Bayes, Árbol de decisión, Random Forest, red neuronal MLP y SVM.</p></div>
+    <div><h3>No supervisados</h3><p>PCA, K-Means, clustering jerárquico y Apriori, para explorar si las emociones forman grupos naturales.</p></div>
+    <div><h3>Por refuerzo</h3><p>Q-Learning se explica, pero no se usa: el problema tiene etiquetas y no un agente que toma decisiones.</p></div>
+  </div>
+  <div class="panel" id="panel">
+    <h3 id="rtitulo">Resultados: pendientes de entrenar</h3>
+    <p id="rtexto">El modelo se entrena en Colab. Al terminar, abre <code>SonicMood_Modelo_Final.zip</code> y carga aquí <code>metricas.json</code> para ver los resultados reales. El archivo no sale de tu navegador.</p>
+    <div id="rdatos"></div>
+    <label class="archivo">Cargar metricas.json<input type="file" id="metricas" accept=".json,application/json"></label>
+    <p id="rerror" role="alert"></p>
+  </div>
+</div></section>
+
+<section id="entrenar" style="padding-top:0"><div class="ancho">
+  <h2>Cómo entrenarlo en Google Colab</h2>
+  <ol class="pasos">
+    <li><h3>Sube el dataset</h3><p>Crea la carpeta <code>SonicMood</code> en tu Drive y sube ahí <code>SonicMood_Dataset.zip</code>, sin descomprimir.</p></li>
+    <li><h3>Abre el notebook</h3><p>Abre <code>SonicMood_Proyecto_Final_IA.ipynb</code> en Colab. No necesita GPU.</p></li>
+    <li><h3>Ejecuta todo</h3><p>En el menú: Entorno de ejecución, Ejecutar todas. Acepta el permiso de Drive.</p></li>
+    <li><h3>Guarda el modelo</h3><p>Al final se descarga <code>SonicMood_Modelo_Final.zip</code>, listo para el visualizador.</p></li>
+  </ol>
+</div></section>
+
+<section id="historial" style="padding-top:0"><div class="ancho">
+  <h2>Historial de scripts</h2>
+  <p class="intro">Todo el código usado está en la carpeta <code>herramientas/</code>. Las decisiones y los problemas están explicados en <code>Bitacora_SonicMood.md</code>.</p>
+  <table class="stack"><thead><tr><th>Script</th><th>Qué hace</th></tr></thead><tbody>
+    <tr><td><code>sonicmood_caracteristicas.py</code></td><td>Calcula las 215 características. Es el mismo código para entrenar y para la aplicación.</td></tr>
+    <tr><td><code>crear_dataset.py</code></td><td>Une anotaciones, audio y metadatos, y divide las canciones por artista.</td></tr>
+    <tr><td><code>empaquetar_dataset.py</code></td><td>Valida el dataset y crea <code>SonicMood_Dataset.zip</code>.</td></tr>
+    <tr><td><code>comprobar_dataset.py</code></td><td>Verifica que el dataset completo se puede aprender, sin usar la prueba.</td></tr>
+    <tr><td><code>crear_mini_prueba.py</code></td><td>Crea un subconjunto real para probar el notebook.</td></tr>
+    <tr><td><code>generar_notebook.py</code></td><td>Arma el notebook a partir de <code>gen_nb_parte1.py</code> hasta <code>gen_nb_parte4.py</code>.</td></tr>
+    <tr><td><code>ejecutar_prueba.py</code></td><td>Ejecuta el notebook completo para comprobar que no tenga errores.</td></tr>
+    <tr><td><code>crear_audio_sintetico.py</code></td><td>Crea audios de prueba para revisar el código sin los MP3 reales.</td></tr>
+    <tr><td><code>crear_datos_pagina.py</code></td><td>Prepara los datos que muestra esta página.</td></tr>
+  </tbody></table>
+</div></section>
+</main>
+<footer><div class="ancho"><p>Proyecto final de Inteligencia Artificial. Datos: DEAM, MediaEval Database for Emotional Analysis in Music, Universidad de Ginebra, con licencia Creative Commons No Comercial. Las cuatro emociones las definimos nosotros; no son categorías originales de DEAM.</p></div></footer>
+
+<script id="datos" type="application/json">{"canciones":[{"id":2013,"titulo":"The Arch","artista":"Matthew Entwistle","inicio":15.0,"v":[-0.248,-0.248,-0.25,-0.252,-0.264,-0.248,-0.256,-0.262,-0.24,-0.216,-0.198,-0.184,-0.18,-0.188,-0.18,-0.19,-0.15,-0.072,-0.044,-0.028,-0.056,-0.058,-0.052,-0.03,-0.014,-0.002,-0.006,-0.006,-0.006,-0.006,-0.004,0.008,0.016,0.022,0.028,0.032,0.034,0.034,0.03,0.03,0.03,0.03,0.016,0.024,0.034,0.034,0.064,0.134,0.144,0.154,0.162,0.172,0.142,0.046,0.04,0.042,0.042,0.094,0.096,0.094,0.1,0.096,0.09,0.084,0.088,0.086,0.004,-0.032,-0.022,-0.008,-0.008,-0.01,-0.01,-0.022,-0.04,-0.03,0.126,0.164,0.218,0.224,0.238,0.274,0.278,0.282,0.268,0.27,0.288,0.292,0.296,0.298,0.3,0.3,0.304,0.314,0.336,0.366,0.372,0.372,0.368,0.368,0.374,0.4,0.402,0.404,0.386,0.36,0.362,0.376,0.382,0.386,0.388,0.378,0.372,0.378,0.376,0.312,0.294,0.244,0.156,0.106,0.078,0.038,0.01,0.002,-0.052,-0.088,-0.104,-0.104,-0.12,-0.144,-0.16,-0.192,-0.21,-0.216,-0.204,-0.214,-0.218,-0.22,-0.222,-0.212,-0.212,-0.204,-0.224,-0.232,-0.232,-0.228,-0.212,-0.162,-0.14,-0.126,-0.126,-0.122,-0.122,-0.12,-0.132,-0.164,-0.19,-0.194,-0.196,-0.224,-0.22,-0.158,-0.238,-0.32,-0.354,-0.366,-0.368,-0.382,-0.426,-0.446,-0.446,-0.45,-0.45,-0.452,-0.46,-0.444,-0.428,-0.43,-0.436,-0.47,-0.492,-0.496,-0.414,-0.352,-0.262,-0.226,-0.172,-0.054,0.008,0.046,0.106,0.134,0.148,0.166,0.182,0.196,0.204,0.208,0.21,0.21,0.21,0.216,0.216,0.226,0.234,0.27,0.278,0.292,0.304,0.306,0.312,0.316,0.318,0.324,0.334,0.328,0.308,0.31,0.31,0.31,0.312,0.318,0.318,0.326,0.348,0.348,0.292,0.198,0.152,0.162,0.168,0.158,0.15,0.156,0.158,0.17,0.168,0.166,0.166,0.164,0.162,0.176,0.178,0.176,0.174,0.174,0.182,0.198,0.182,0.152],"a":[-0.276,-0.292,-0.3,-0.298,-0.26,-0.226,-0.142,-0.122,-0.096,-0.102,-0.11,-0.126,-0.142,-0.166,-0.176,-0.172,-0.124,-0.062,-0.026,0.022,0.042,0.042,0.042,0.042,0.042,0.042,0.05,0.052,0.058,0.06,0.06,0.056,0.06,0.076,0.09,0.09,0.072,0.066,0.07,0.062,0.06,0.062,0.066,0.062,0.062,0.068,0.126,0.196,0.224,0.25,0.056,-0.05,-0.194,-0.214,-0.27,-0.196,-0.142,-0.096,-0.072,-0.05,-0.02,0.008,0.028,0.044,0.032,0.028,0.034,0.058,0.088,0.126,0.178,0.222,0.256,0.284,0.298,0.324,0.34,0.348,0.36,0.384,0.41,0.408,0.41,0.41,0.41,0.412,0.414,0.416,0.416,0.416,0.428,0.442,0.454,0.486,0.496,0.502,0.508,0.51,0.51,0.51,0.492,0.482,0.48,0.478,0.48,0.496,0.494,0.51,0.512,0.512,0.512,0.514,0.514,0.516,0.49,0.444,0.43,0.428,0.436,0.446,0.45,0.45,0.424,0.416,0.444,0.434,0.384,0.426,0.416,0.43,0.422,0.424,0.426,0.426,0.424,0.434,0.454,0.472,0.472,0.476,0.49,0.508,0.524,0.538,0.544,0.542,0.48,0.416,0.382,0.458,0.45,0.436,0.466,0.472,0.478,0.44,0.394,0.34,0.304,0.278,0.286,0.42,0.482,0.544,0.55,0.564,0.568,0.582,0.584,0.568,0.572,0.57,0.584,0.598,0.604,0.606,0.612,0.642,0.662,0.682,0.682,0.65,0.244,-0.068,-0.184,0.042,0.078,0.068,0.052,0.034,0.018,-0.002,-0.024,-0.022,-0.024,-0.02,-0.014,-0.002,-0.002,0.006,0.022,0.024,0.032,0.042,0.066,0.1,0.134,0.172,0.192,0.2,0.202,0.206,0.206,0.218,0.226,0.222,0.216,0.218,0.23,0.25,0.262,0.262,0.258,0.248,0.252,0.256,0.126,-0.16,-0.264,-0.306,-0.324,-0.372,-0.398,-0.39,-0.366,-0.368,-0.376,-0.388,-0.396,-0.4,-0.398,-0.39,-0.378,-0.378,-0.386,-0.388,-0.396,-0.408,-0.448,-0.478]},{"id":2011,"titulo":"Toynbee Suite","artista":"Lushlife","inicio":15.0,"v":[-0.004,-0.006,-0.01,-0.006,-0.004,-0.012,-0.01,-0.002,-0.014,-0.018,-0.02,-0.016,-0.014,-0.042,-0.044,-0.078,-0.098,-0.092,-0.114,-0.122,-0.176,-0.178,-0.192,-0.19,-0.204,-0.21,-0.204,-0.22,-0.236,-0.228,-0.242,-0.216,-0.232,-0.246,-0.234,-0.218,-0.162,-0.14,-0.136,-0.142,-0.138,-0.112,-0.116,-0.108,-0.11,-0.11,-0.106,-0.108,-0.104,-0.104,-0.098,-0.104,-0.104,-0.102,-0.104,-0.1,-0.104,-0.106,-0.154,-0.108,-0.102,-0.094,-0.098,-0.096,-0.114,-0.116,-0.108,-0.104,-0.104,-0.108,-0.116,-0.108,-0.106,-0.102,-0.104,-0.106,-0.092,-0.096,-0.1,-0.096,-0.112,-0.108,-0.11,-0.108,-0.106,-0.128,-0.144,-0.14,-0.148,-0.152,-0.148,-0.144,-0.144,-0.142,-0.146,-0.142,-0.14,-0.14,-0.14,-0.14,-0.138,-0.134,-0.136,-0.14,-0.136,-0.138,-0.138,-0.136,-0.138,-0.132,-0.134,-0.106,-0.062,-0.16,-0.158,-0.158,-0.17,-0.166,-0.17,-0.19,-0.196,-0.198,-0.192,-0.2,-0.21,-0.202,-0.198,-0.194,-0.186,-0.184,-0.192,-0.194,-0.198,-0.198,-0.188,-0.154,-0.132,-0.122,-0.114,-0.04,-0.002,-0.002,-0.018,-0.02,-0.03,-0.034,-0.034,0.012,0.014,0.038,0.04,0.04,0.028,0.032,0.046,0.064,0.05,0.034,0.036,0.03,0.024,0.018,0.028,0.062,0.024,-0.038,-0.04,-0.042,-0.064,-0.08,-0.062,-0.1,-0.112,-0.12,-0.114,-0.11,-0.112,-0.124,-0.13,-0.126,-0.128,-0.13,-0.126,-0.126,-0.128,-0.128,-0.13,-0.134,-0.136,-0.134,-0.136,-0.138,-0.136,-0.136,-0.144,-0.152,-0.138,-0.128,-0.108,-0.072,-0.05,-0.042,-0.056,-0.056,-0.058,-0.052,-0.05,-0.042,-0.062,-0.066,-0.084,-0.128,-0.168,-0.198,-0.202,-0.198,-0.194,-0.194,-0.19,-0.192,-0.184,-0.186,-0.188,-0.192,-0.204,-0.216,-0.212,-0.226,-0.214,-0.206,-0.204,-0.202,-0.198,-0.218,-0.192,-0.194,-0.2,-0.206,-0.232,-0.232,-0.234,-0.23,-0.282,-0.286,-0.244,-0.224,-0.206,-0.192,-0.112,-0.028,-0.014,-0.004,0.002,-0.062,-0.096,-0.138,-0.194,-0.212,-0.23,-0.24,-0.236,-0.226,-0.232,-0.238,-0.232,-0.224,-0.214,-0.196,-0.204,-0.21,-0.212,-0.228,-0.224,-0.224,-0.26,-0.258,-0.254,-0.256,-0.27,-0.276,-0.294,-0.31,-0.314,-0.316,-0.324,-0.324,-0.326,-0.324,-0.32,-0.324,-0.33,-0.324,-0.32,-0.318,-0.348,-0.386,-0.384,-0.34,-0.294,-0.27,-0.246,-0.258,-0.226,-0.22,-0.21,-0.214,-0.214,-0.242,-0.22,-0.208,-0.21,-0.194,-0.204,-0.194,-0.194,-0.196,-0.19,-0.188,-0.196,-0.19,-0.174,-0.178,-0.18,-0.162,-0.15,-0.15,-0.14,-0.126,-0.106,-0.112,-0.088,-0.084,-0.094,-0.096,-0.084,-0.09,-0.092,-0.086,-0.09,-0.09,-0.09,-0.092,-0.116,-0.14,-0.14,-0.14,-0.142,-0.154,-0.15,-0.144,-0.144,-0.14,-0.142,-0.14,-0.138,-0.142,-0.138,-0.138,-0.142,-0.14,-0.144,-0.154,-0.164,-0.166,-0.164,-0.164,-0.164,-0.164,-0.168,-0.17,-0.168,-0.162,-0.16,-0.172,-0.138,-0.088,-0.042,-0.046,-0.024,-0.008,-0.008,-0.018,-0.032,-0.052,-0.062,-0.06,-0.06,-0.068,-0.096,-0.12,-0.134,-0.138,-0.142,-0.144,-0.156,-0.15,-0.146,-0.166,-0.174,-0.178,-0.178,-0.178,-0.176,-0.178,-0.18,-0.18,-0.176,-0.172,-0.174,-0.176,-0.174,-0.142,-0.154,-0.17,-0.168,-0.188,-0.194,-0.18,-0.162,-0.142,-0.116,-0.106,-0.072,-0.048,-0.038,-0.042,-0.046,-0.054,-0.054,-0.056,-0.05,-0.06,-0.068,-0.07,-0.046,-0.024,-0.022,-0.024,-0.02,-0.012,-0.012,-0.004,0.016,0.016,0.016,0.014,0.01,0.018,0.018,0.022,0.022,0.024,0.036,0.032,0.024,0.024,0.026,0.026,0.02,0.022,0.02,0.018,0.018,0.018,0.02,0.022,0.012,0.01,0.012,0.022,0.012,0.012,0.008,0.012,0.018,0.022,0.022,0.022,0.016,0.014,0.018,0.018,0.01,0.008,0.008,0.014,0.014,0.016,0.014,0.018,0.018,0.022,0.026,0.024,0.024,0.04,0.038,0.036,0.034,0.032,0.038,0.052,0.056,0.066,0.06,0.068,0.074,0.07,0.078,0.082,0.084,0.1,0.11,0.114,0.108,0.11,0.11,0.112,0.106,0.116,0.112,0.004,-0.01,-0.006,0.004,0.012,0.016,0.018,0.018,0.022,-0.002,0.002,-0.004,0.008,0.006,0.006,0.004,0.004,0.006,0.01,0.022,0.054,0.056,0.056,0.056,0.052,0.052,0.054,0.07,0.068,0.076,0.074,0.07,0.074,0.074,0.07,0.058,0.064,0.064,0.06,0.064,0.066,0.066,0.07,0.064,0.066,0.066,0.06,0.04,0.046,0.052,0.048,0.038,0.036,0.018,0.01,0.016,-0.004,-0.006,-0.01,-0.012,-0.012,-0.018,-0.018,-0.02,-0.034,-0.042,-0.048,-0.058,-0.068,-0.072,-0.086,-0.07,-0.074,-0.08,-0.088,-0.09,-0.086,-0.102,-0.104,-0.122,-0.144,-0.15,-0.164,-0.166,-0.172,-0.162,-0.158,-0.154,-0.15,-0.15,-0.112],"a":[-0.274,-0.27,-0.27,-0.282,-0.28,-0.28,-0.276,-0.278,-0.278,-0.278,-0.276,-0.276,-0.224,-0.218,-0.178,-0.144,-0.106,-0.112,-0.12,-0.092,-0.094,-0.078,-0.086,-0.066,-0.08,-0.088,-0.08,-0.088,-0.076,-0.078,-0.08,-0.076,-0.078,-0.088,-0.116,-0.072,0.044,0.082,0.11,0.138,0.17,0.178,0.212,0.194,0.236,0.236,0.234,0.246,0.232,0.154,0.144,0.154,0.142,0.136,0.142,0.132,0.124,0.136,0.146,0.206,0.172,0.234,0.236,0.24,0.216,0.234,0.234,0.232,0.23,0.218,0.214,0.22,0.222,0.226,0.234,0.22,0.212,0.22,0.21,0.212,0.204,0.208,0.206,0.206,0.216,0.088,0.096,0.108,0.11,0.104,0.104,0.122,0.118,0.11,0.116,0.11,0.108,0.112,0.106,0.11,0.114,0.106,0.108,0.108,0.102,0.106,0.104,0.092,0.088,0.13,0.176,0.134,0.152,0.048,0.034,0.018,-0.004,0.004,0.004,0.008,0.024,0.014,0.04,0.04,0.024,0.032,0.034,0.02,-0.022,-0.068,-0.062,-0.062,-0.044,-0.048,-0.102,-0.13,-0.17,-0.204,-0.196,-0.166,-0.188,-0.22,-0.23,-0.236,-0.242,-0.238,-0.226,-0.142,-0.142,-0.114,-0.114,-0.066,-0.06,-0.048,-0.052,-0.058,-0.064,-0.07,-0.07,-0.072,-0.074,-0.066,0.008,0.148,0.252,0.284,0.302,0.318,0.336,0.338,0.328,0.342,0.348,0.346,0.342,0.348,0.346,0.348,0.352,0.352,0.354,0.348,0.342,0.34,0.342,0.344,0.346,0.346,0.334,0.324,0.324,0.332,0.334,0.326,0.35,0.342,0.292,0.294,0.292,0.276,0.264,0.272,0.28,0.282,0.282,0.282,0.278,0.278,0.278,0.272,0.364,0.46,0.518,0.53,0.534,0.558,0.566,0.564,0.576,0.572,0.58,0.576,0.582,0.578,0.58,0.58,0.584,0.6,0.59,0.59,0.596,0.592,0.592,0.588,0.588,0.59,0.594,0.604,0.602,0.618,0.636,0.636,0.516,0.348,0.288,0.312,0.274,0.25,0.252,0.256,0.258,0.258,0.256,0.256,0.292,0.314,0.26,0.264,0.264,0.262,0.268,0.27,0.27,0.27,0.272,0.276,0.29,0.27,0.278,0.282,0.288,0.288,0.276,0.274,0.274,0.274,0.272,0.278,0.282,0.274,0.272,0.272,0.276,0.274,0.276,0.274,0.272,0.266,0.274,0.276,0.242,0.244,0.242,0.174,0.168,0.17,0.162,0.14,0.172,0.184,0.192,0.21,0.224,0.15,0.154,0.154,0.154,0.152,0.15,0.154,0.15,0.152,0.152,0.15,0.15,0.138,0.136,0.138,0.156,0.196,0.294,0.314,0.29,0.266,0.25,0.248,0.258,0.244,0.246,0.246,0.256,0.254,0.24,0.236,0.234,0.23,0.228,0.228,0.232,0.248,0.13,0.154,0.156,0.156,0.204,0.232,0.244,0.242,0.242,0.242,0.246,0.24,0.24,0.248,0.246,0.246,0.244,0.244,0.25,0.248,0.248,0.252,0.226,0.308,0.34,0.332,0.32,0.292,0.302,0.304,0.302,0.31,0.308,0.286,0.296,0.256,0.186,0.124,0.074,0.056,-0.022,-0.068,-0.208,-0.286,-0.344,-0.38,-0.412,-0.452,-0.472,-0.474,-0.47,-0.44,-0.434,-0.416,-0.416,-0.436,-0.432,-0.434,-0.41,-0.394,-0.386,-0.402,-0.41,-0.408,-0.406,-0.414,-0.406,-0.388,-0.38,-0.34,-0.3,-0.282,-0.24,-0.262,-0.258,-0.282,-0.288,-0.218,-0.2,-0.196,-0.206,-0.194,-0.188,-0.184,-0.168,-0.152,-0.162,-0.148,-0.138,-0.142,-0.142,-0.144,-0.154,-0.168,-0.176,-0.17,-0.166,-0.168,-0.17,-0.166,-0.164,-0.166,-0.162,-0.162,-0.162,-0.154,-0.14,-0.142,-0.138,-0.134,-0.138,-0.132,-0.12,-0.13,-0.13,-0.128,-0.134,-0.134,-0.134,-0.13,-0.124,-0.106,-0.09,-0.114,-0.112,-0.102,-0.106,-0.094,-0.094,-0.094,-0.064,0.046,0.064,0.096,0.12,0.13,0.13,0.132,0.132,0.128,0.134,0.146,0.148,0.146,0.15,0.156,0.162,0.164,0.17,0.17,0.164,0.166,0.166,0.166,0.168,0.18,0.17,0.174,0.178,0.18,0.186,0.23,0.24,0.236,0.23,0.232,0.254,0.254,0.252,0.26,0.264,0.26,0.26,0.238,0.26,0.296,0.32,0.25,0.076,-0.064,-0.156,-0.276,-0.324,-0.316,-0.312,-0.31,-0.31,-0.304,-0.308,-0.296,-0.31,-0.306,-0.304,-0.312,-0.318,-0.326,-0.32,-0.324,-0.236,-0.23,-0.25,-0.252,-0.274,-0.29,-0.286,-0.288,-0.256,-0.156,-0.126,-0.12,-0.114,-0.13,-0.132,-0.132,-0.134,-0.13,-0.132,-0.126,-0.126,-0.132,-0.11,-0.092,-0.098,-0.096,-0.1,-0.146,-0.23,-0.262,-0.392,-0.342,-0.218,-0.208,-0.208,-0.198,-0.242,-0.288,-0.276,-0.212,-0.188,-0.166,-0.204,-0.324,-0.388,-0.384,-0.384,-0.384,-0.39,-0.388,-0.382,-0.376,-0.366,-0.258,-0.126,-0.114,-0.11,-0.144,-0.178,-0.154,-0.144,-0.106,-0.098,-0.072,-0.046,-0.054,-0.066,-0.124,-0.116,-0.05,-0.056,-0.236,-0.37,-0.39]},{"id":2003,"titulo":"Excessive Resistance to Change","artista":"Joel Helander","inicio":15.0,"v":[0.24,0.22,0.238,0.198,0.214,0.22,0.224,0.238,0.272,0.28,0.252,0.216,0.206,0.218,0.204,0.214,0.244,0.248,0.278,0.284,0.226,0.204,0.192,0.168,0.164,0.146,0.158,0.168,0.16,0.18,0.128,0.116,0.132,0.128,0.132,0.098,0.11,0.15,0.164,0.184,0.156,0.156,0.136,0.128,0.134,0.14,0.148,0.162,0.158,0.156,0.176,0.196,0.22,0.24,0.218,0.222,0.262,0.27,0.284,0.298,0.314,0.302,0.288,0.292,0.306,0.278,0.258,0.23,0.218,0.188,0.202,0.274,0.32,0.34,0.344,0.318,0.3,0.284,0.282,0.262,0.336,0.354,0.342,0.312,0.274,0.258,0.258,0.246,0.238,0.252,0.228,0.232,0.278,0.308,0.284,0.288,0.292,0.294,0.302,0.362,0.394,0.402,0.348,0.308,0.276,0.23,0.22,0.182,0.192,0.166,0.114,0.094,0.086,0.086,0.08,0.074,0.062,0.018,-0.03,-0.04,0.134,0.118,0.116,0.12,0.12,0.142,0.098,0.07,0.06,0.046,0.034,0.026,0.004,0.032,0.062,0.094,0.128,0.122,0.13,0.13,0.122,0.076,0.044,0.018,-0.016,-0.018,0.012,0.008,0.022,0.068,0.07,0.084,0.116,0.172,0.188,0.196,0.212,0.246,0.27,0.274,0.272,0.254,0.226,0.192,0.182,0.13,0.088,0.072,0.044,0.036,0.02,0.002,-0.018,-0.03,-0.054,-0.06,-0.072,-0.084,-0.094,-0.106,-0.106,-0.128,-0.142,-0.148,-0.146,-0.114,-0.108,-0.116,-0.09,-0.1,-0.086,-0.064,-0.04,-0.026,-0.004,0.01,0.04,0.064,0.078,0.072,0.06,0.004,-0.014,-0.0,-0.01,-0.034,-0.024,0.002,-0.0,0.0,0.016,0.042,0.052,0.062,0.062,0.056,0.038,0.02,0.014,0.016,0.034,0.046,0.04,0.034,0.034,0.026,0.014,0.008,0.008,0.018,0.028],"a":[0.058,0.128,0.174,0.2,0.21,0.202,0.234,0.218,0.234,0.274,0.27,0.27,0.322,0.302,0.33,0.316,0.35,0.33,0.36,0.334,0.252,0.212,0.244,0.242,0.242,0.248,0.22,0.212,0.218,0.212,0.218,0.178,0.172,0.202,0.254,0.242,0.268,0.25,0.268,0.278,0.278,0.284,0.236,0.158,0.184,0.21,0.332,0.336,0.332,0.308,0.288,0.276,0.268,0.284,0.24,0.298,0.306,0.31,0.31,0.316,0.298,0.302,0.332,0.316,0.292,0.284,0.278,0.258,0.216,0.218,0.22,0.208,0.172,0.204,0.216,0.21,0.194,0.194,0.198,0.186,0.184,0.19,0.2,0.184,0.178,0.204,0.216,0.242,0.266,0.264,0.25,0.264,0.232,0.262,0.3,0.302,0.3,0.328,0.668,0.382,0.326,0.306,0.276,0.142,0.014,-0.032,-0.082,-0.084,-0.002,-0.028,-0.046,-0.048,-0.054,-0.072,-0.09,-0.1,-0.076,0.028,0.18,0.216,-0.062,-0.06,-0.056,-0.02,-0.014,0.078,0.12,0.112,0.116,0.124,0.14,0.082,-0.0,0.054,0.074,0.044,0.032,-0.034,0.064,0.192,0.172,0.192,0.246,0.264,0.294,0.278,0.29,0.292,0.298,0.34,0.346,0.36,0.384,0.366,0.372,0.39,0.322,0.338,0.21,0.108,0.124,0.148,0.162,0.236,0.25,0.16,0.15,0.104,0.186,0.178,0.146,-0.0,-0.072,-0.238,-0.29,-0.32,-0.368,-0.42,-0.43,-0.474,-0.46,-0.502,-0.504,-0.52,-0.478,-0.38,-0.298,-0.222,-0.2,-0.268,-0.334,-0.314,-0.29,-0.276,-0.26,-0.234,-0.224,-0.216,-0.224,-0.228,-0.23,-0.232,-0.248,-0.25,-0.264,-0.272,-0.262,-0.28,-0.27,-0.26,-0.258,-0.264,-0.28,-0.298,-0.306,-0.322,-0.354,-0.482,-0.494,-0.504,-0.514,-0.524,-0.558,-0.564,-0.572,-0.58,-0.604,-0.644,-0.656,-0.66,-0.664]},{"id":2043,"titulo":"Summer","artista":"Matti Paalanen","inicio":15.0,"v":[0.18,0.19,0.194,0.206,0.206,0.208,0.202,0.202,0.204,0.208,0.206,0.212,0.214,0.218,0.22,0.22,0.224,0.232,0.232,0.236,0.24,0.244,0.286,0.3,0.298,0.298,0.294,0.298,0.294,0.288,0.298,0.304,0.304,0.304,0.304,0.304,0.31,0.31,0.312,0.318,0.312,0.3,0.306,0.31,0.324,0.322,0.26,0.258,0.264,0.254,0.252,0.256,0.258,0.25,0.244,0.24,0.246,0.248,0.254,0.258,0.25,0.246,0.248,0.244,0.244,0.244,0.242,0.24,0.236,0.236,0.24,0.24,0.242,0.24,0.242,0.246,0.316,0.328,0.34,0.338,0.338,0.338,0.314,0.312,0.306,0.306,0.31,0.308,0.308,0.304,0.3,0.306,0.306,0.28,0.24,0.238,0.188,0.182,0.144,0.11,0.094,0.09,0.086,0.082,0.092,0.088,0.086,0.086,0.082,0.082,0.082,0.084,0.07,0.054,0.042,0.03,0.032,0.028,0.028,0.03,0.026,0.026,0.024,0.028,0.024,0.024,0.01,-0.016,-0.042,-0.038,-0.036,-0.04,-0.04,-0.04,-0.04,-0.04,-0.042,-0.044,-0.046,-0.044,-0.046,-0.046,-0.048,-0.046,-0.044,-0.044,-0.054,-0.052,-0.052,-0.052,-0.056,-0.054,-0.05,-0.052,-0.058,-0.068,-0.082,-0.102,-0.108,-0.106,-0.108,-0.112,-0.112,-0.11,-0.108,-0.106,-0.09,-0.082,-0.062,-0.062,-0.058,-0.056,-0.018,-0.014,-0.016,-0.016,-0.016,-0.018,0.002,0.008,0.024,0.056,0.07,0.088,0.076,0.046,0.048,0.058,0.068,0.104,0.114,0.124,0.13,0.08,0.07,0.066,0.064,0.122,0.14,0.148,0.148,0.15,0.154,0.136,0.162,0.18,0.186,0.194,0.198,0.198,0.2,0.198,0.2,0.2,0.206,0.212,0.214,0.228,0.244,0.244,0.242,0.252,0.256,0.25,0.248,0.248,0.248,0.252,0.252,0.25,0.252,0.25,0.25,0.248,0.25,0.252,0.262,0.258,0.252,0.24,0.23,0.242,0.28,0.284,0.282,0.284,0.288,0.286,0.29,0.284,0.264,0.232,0.218,0.28,0.298,0.302,0.298],"a":[-0.082,-0.086,-0.09,-0.1,-0.094,-0.098,-0.098,-0.096,-0.09,-0.084,-0.084,-0.092,-0.098,-0.112,-0.114,-0.116,-0.116,-0.12,-0.136,-0.146,-0.146,-0.146,-0.062,0.054,0.102,0.124,0.176,0.202,0.196,0.196,0.2,0.202,0.198,0.2,0.198,0.198,0.198,0.196,0.198,0.204,0.18,0.102,0.036,0.014,0.012,0.008,0.01,0.0,-0.042,-0.054,-0.07,-0.082,-0.088,-0.112,-0.126,-0.132,-0.136,-0.13,-0.106,-0.088,-0.088,-0.11,-0.096,-0.098,-0.11,-0.094,-0.108,-0.102,-0.102,-0.1,-0.102,-0.094,-0.098,-0.086,-0.084,-0.082,-0.066,-0.022,0.1,0.142,0.152,0.218,0.266,0.27,0.27,0.274,0.28,0.28,0.278,0.282,0.276,0.278,0.294,0.298,0.17,-0.042,-0.188,-0.214,-0.214,-0.22,-0.216,-0.218,-0.218,-0.204,-0.208,-0.224,-0.228,-0.222,-0.224,-0.228,-0.234,-0.232,-0.222,-0.222,-0.22,-0.226,-0.222,-0.224,-0.236,-0.248,-0.252,-0.25,-0.248,-0.246,-0.246,-0.24,-0.244,-0.236,-0.238,-0.242,-0.24,-0.238,-0.254,-0.254,-0.246,-0.246,-0.246,-0.268,-0.278,-0.274,-0.272,-0.27,-0.282,-0.286,-0.284,-0.294,-0.296,-0.298,-0.292,-0.294,-0.29,-0.294,-0.292,-0.282,-0.268,-0.25,-0.242,-0.236,-0.228,-0.228,-0.226,-0.224,-0.226,-0.216,-0.214,-0.214,-0.216,-0.216,-0.19,-0.176,-0.164,-0.162,-0.164,-0.158,-0.16,-0.16,-0.162,-0.164,-0.16,-0.158,-0.156,-0.156,-0.152,-0.156,-0.16,-0.162,-0.158,-0.172,-0.17,-0.168,-0.166,-0.17,-0.156,-0.156,-0.158,-0.152,-0.162,-0.16,-0.154,-0.156,-0.156,-0.156,-0.162,-0.16,-0.17,-0.174,-0.17,-0.16,-0.152,-0.148,-0.148,-0.152,-0.15,-0.132,-0.096,-0.094,-0.056,-0.05,-0.022,0.006,0.014,0.02,0.006,0.0,0.006,0.014,0.014,0.02,0.022,0.02,0.022,0.022,0.024,0.026,0.042,0.046,0.062,0.086,0.138,0.254,0.322,0.336,0.356,0.364,0.368,0.384,0.364,0.374,0.372,0.38,0.386,0.394,0.398,0.4,0.416,0.412,0.396]},{"id":2042,"titulo":"Classical Delay","artista":"Ogg Vorbis","inicio":15.0,"v":[-0.082,-0.072,-0.1,-0.08,-0.046,-0.064,-0.092,-0.058,-0.048,-0.046,-0.052,-0.04,-0.016,0.002,0.0,-0.044,-0.012,0.0,0.0,0.0,0.0,0.04,0.062,0.074,0.098,0.116,0.13,0.13,0.116,0.106,0.088,0.096,0.134,0.162,0.172,0.162,0.186,0.182,0.13,0.104,0.1,0.09,0.032,0.018,0.012,0.014,-0.01,-0.024,-0.022,-0.022,-0.06,-0.074,-0.082,-0.094,-0.072,-0.068,-0.062,-0.066,-0.06,-0.078,-0.102,-0.116,-0.07,-0.05,-0.044,-0.032,-0.026,-0.05,-0.072,-0.062,-0.022,-0.012,-0.042,-0.05,-0.054,-0.078,-0.112,-0.1,-0.078,-0.062,-0.052,-0.05,-0.05,-0.048,-0.056,-0.084,-0.08,-0.086,-0.09,-0.078,-0.076,-0.084,-0.106,-0.166,-0.208,-0.222,-0.24,-0.234,-0.196,-0.232,-0.258,-0.284,-0.3,-0.3,-0.274,-0.15,-0.068,0.014,0.018,-0.012,-0.024,0.022,0.044,0.036,0.104,0.104,0.106,0.108,0.09,0.056,0.032,0.052,0.076,0.094,0.11,0.126,0.134,0.13,0.126,0.122,0.126,0.118,0.106,0.118,0.134,0.122,0.106,0.116,0.118,0.13,0.14,0.132,0.132,0.13,0.108,0.12,0.128,0.11,0.088,0.06,0.09,0.104,0.086,0.058,0.05,0.044,0.054,0.06,0.068,0.078,0.07,0.07,0.092,0.06,0.052,0.04,0.056,0.048,0.062,0.076,0.054,0.07,0.076,0.082,0.078,0.09,0.07,0.076,0.098,0.104,0.108,0.102,0.112,0.114,0.112,0.11,0.106,0.102,0.104,0.106,0.1,0.094,0.104,0.108,0.11,0.12,0.13,0.134,0.132,0.13,0.12,0.094,0.082,0.06,0.006,-0.076,-0.118,-0.152,-0.156,-0.156,-0.16,-0.172,-0.18,-0.184,-0.184,-0.184,-0.184,-0.184,-0.186,-0.186,-0.186,-0.188,-0.182,-0.184,-0.184,-0.184,-0.18,-0.17,-0.166,-0.176,-0.204,-0.204,-0.198,-0.204,-0.208,-0.202,-0.198,-0.192,-0.2,-0.25,-0.256,-0.29,-0.3,-0.306,-0.33,-0.332,-0.346,-0.352,-0.356],"a":[-0.428,-0.304,-0.276,-0.312,-0.404,-0.364,-0.236,-0.232,-0.322,-0.32,-0.232,-0.252,-0.25,-0.248,-0.188,-0.172,-0.222,-0.29,-0.204,-0.182,-0.222,-0.19,-0.162,-0.074,-0.08,-0.072,-0.074,-0.074,-0.07,-0.066,-0.074,-0.04,0.006,-0.07,-0.09,-0.082,-0.016,-0.042,-0.182,-0.164,-0.084,-0.074,-0.058,-0.058,-0.046,-0.028,-0.018,-0.05,-0.048,-0.038,-0.008,-0.014,-0.002,0.022,0.026,0.024,0.042,0.086,0.084,0.092,0.088,0.076,0.072,0.082,0.084,0.092,0.098,0.1,0.09,0.104,0.064,0.066,0.09,0.094,0.078,0.09,0.09,0.068,0.07,0.066,0.03,-0.016,0.03,0.12,0.118,0.12,0.13,0.128,0.058,0.024,0.03,0.044,0.026,-0.04,-0.118,-0.172,-0.228,-0.294,-0.184,-0.176,-0.174,-0.168,-0.166,-0.176,-0.144,-0.048,-0.04,-0.058,-0.028,0.05,0.02,-0.008,-0.06,-0.02,-0.02,0.068,0.08,0.102,0.098,0.096,0.098,0.084,0.076,0.09,0.096,0.1,0.106,0.122,0.122,0.12,0.12,0.12,0.124,0.122,0.122,0.13,0.124,0.118,0.118,0.118,0.108,0.106,0.104,0.104,0.108,0.108,0.108,0.11,0.102,0.094,0.046,0.002,-0.02,-0.022,0.0,0.018,0.022,0.036,0.018,0.018,0.02,0.016,-0.05,-0.04,0.006,-0.082,0.012,0.034,0.042,0.068,0.046,0.044,0.084,0.076,0.054,0.112,0.12,0.074,0.07,0.066,0.052,0.078,0.064,0.062,0.084,0.086,0.084,0.082,0.088,0.088,0.09,0.092,0.102,0.1,0.098,0.094,0.09,0.096,0.084,0.082,0.086,0.044,0.05,0.046,0.022,0.004,0.02,0.014,-0.002,-0.002,0.006,0.006,-0.002,0.018,0.02,0.03,0.03,0.02,-0.004,-0.01,0.004,0.02,0.01,0.026,0.034,0.03,-0.034,-0.048,-0.0,0.04,0.028,0.036,0.05,-0.016,-0.022,-0.038,-0.024,-0.034,-0.062,-0.044,-0.068,-0.066,-0.088,-0.114,-0.126,-0.152,-0.146,-0.144,-0.154]}],"emociones":["Euforia","Tensión","Melancolía","Serenidad"],"proporcion":{"Euforia":0.4938,"Melancolía":0.2123,"Tensión":0.1569,"Serenidad":0.137},"instantes":129995,"total_canciones":1802,"grupos":945,"artistas":948,"con_artista_repetido":1162,"cerca_del_neutro":0.227,"cambian_de_emocion":0.2913,"particiones":{"entrenamiento":{"canciones":1252,"instantes":91195,"Euforia":0.4907,"Melancolía":0.2145,"Tensión":0.1566,"Serenidad":0.1382},"prueba":{"canciones":271,"instantes":18971,"Euforia":0.4953,"Melancolía":0.2191,"Tensión":0.154,"Serenidad":0.1316},"validación":{"canciones":279,"instantes":19829,"Euforia":0.5066,"Melancolía":0.196,"Tensión":0.1609,"Serenidad":0.1365}}}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('datos').textContent),$=i=>document.getElementById(i);
+const C={Euforia:'#EAB308','Tensión':'#EF4444','Melancolía':'#3B82F6',Serenidad:'#22C55E'},E=Object.keys(C);
+const pct=(x,d=0)=>new Intl.NumberFormat('es-BO',{style:'percent',minimumFractionDigits:d,maximumFractionDigits:d}).format(x);
+const num=x=>new Intl.NumberFormat('es-BO',{useGrouping:true}).format(x);
+const emo=(v,a)=>v>=0?(a>=0?'Euforia':'Serenidad'):(a>=0?'Tensión':'Melancolía');
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const quieto=matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---- Portada ---- */
+let cancion=D.canciones[0],pos=0,andando=!quieto.matches,visible=true,antes=0;
+$('cancion').innerHTML=D.canciones.map((c,i)=>`<option value="${i}"></option>`).join('');
+[...$('cancion').options].forEach((o,i)=>o.textContent=`${D.canciones[i].titulo}, de ${D.canciones[i].artista}`);
+const limite=Math.max(...D.canciones.flatMap(c=>[...c.v,...c.a]).map(Math.abs))*1.08;
+const mezcla=(v,a)=>{const s=x=>1/(1+Math.exp(-22*x)),V=s(v),A=s(a),p={Euforia:V*A,'Tensión':(1-V)*A,'Melancolía':(1-V)*(1-A),Serenidad:V*(1-A)};
+  return `rgb(${[0,1,2].map(k=>Math.round(E.reduce((t,e)=>t+p[e]*rgb(C[e])[k],0))).join(' ')})`};
+const reloj=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function dibujar(){
+  const s=$('trazo'),w=s.clientWidth,h=s.clientHeight,i=Math.min(Math.floor(pos),cancion.v.length-1);
+  const X=v=>w/2+v/limite*w/2,Y=a=>h/2-a/limite*h/2;
+  const r=(d,hh)=>cancion.v.slice(d,hh).map((v,k)=>`${X(v).toFixed(1)},${Y(cancion.a[d+k]).toFixed(1)}`).join(' ');
+  const x=X(cancion.v[i]),y=Y(cancion.a[i]);
+  s.innerHTML=`<line x1="${w/2}" y1="0" x2="${w/2}" y2="${h}" stroke="#17120e" stroke-width="2"/><line x1="0" y1="${h/2}" x2="${w}" y2="${h/2}" stroke="#17120e" stroke-width="2"/>
+  <polyline points="${r(0)}" fill="none" stroke="#17120e" stroke-opacity=".28" stroke-width="2" stroke-linejoin="round"/>
+  <polyline points="${r(0,i+1)}" fill="none" stroke="#17120e" stroke-opacity=".6" stroke-width="2.5" stroke-linejoin="round"/>
+  <polyline points="${r(Math.max(0,i-25),i+1)}" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="${x}" cy="${y}" r="15" fill="#fff" stroke="#17120e" stroke-width="5"/>`;
+  const e=emo(cancion.v[i],cancion.a[i]);
+  document.documentElement.style.setProperty('--mezcla',mezcla(cancion.v[i],cancion.a[i]));
+  $('punto').style.background=C[e];$('lectura').textContent=`${e}, ${reloj(cancion.inicio+i)}`;
+  $('tiempo').value=i;$('tiempo').setAttribute('aria-valuetext',`${reloj(cancion.inicio+i)}, ${e}`);
+}
+function franja(){const c=$('franja'),n=cancion.v.length;c.width=n;c.height=1;const g=c.getContext('2d');
+  for(let i=0;i<n;i++){g.fillStyle=C[emo(cancion.v[i],cancion.a[i])];g.fillRect(i,0,1,1)}$('tiempo').max=n-1}
+const boton=()=>{$('play').textContent=andando?'Pausar':'Recorrer'};
+function cuadro(t){
+  if(andando&&visible&&!document.hidden){const d=Math.min(.1,(t-antes)/1000),p=Math.floor(pos);pos+=d*12;if(pos>=cancion.v.length)pos=0;if(Math.floor(pos)!==p)dibujar()}
+  antes=t;requestAnimationFrame(cuadro)}
+$('play').onclick=()=>{andando=!andando;boton()};
+$('tiempo').oninput=e=>{pos=+e.target.value;andando=false;boton();dibujar()};
+$('cancion').onchange=e=>{cancion=D.canciones[+e.target.value];pos=0;franja();dibujar();ventana()};
+new IntersectionObserver(x=>visible=x[0].isIntersecting).observe($('mapa'));
+new ResizeObserver(dibujar).observe($('mapa'));
+
+/* ---- Datos ---- */
+const orden=[...E].sort((a,b)=>D.proporcion[b]-D.proporcion[a]);
+$('reparto').innerHTML=orden.map(e=>`<div style="background:${C[e]};width:${D.proporcion[e]*100}%;min-height:54px"><b>${pct(D.proporcion[e])}</b><span>${e}</span></div>`).join('');
+$('cifras').innerHTML=[[num(D.total_canciones),'canciones de '+num(D.artistas)+' artistas'],[num(D.instantes),'instantes anotados, uno cada medio segundo'],['215','características calculadas en cada ventana'],[pct(D.cambian_de_emocion),'de las canciones cambia de emoción mientras suena']].map(([a,b])=>`<div><span class="cifra">${a}</span><p>${b}</p></div>`).join('');
+$('rep').textContent=num(D.con_artista_repetido);$('neu').textContent=pct(D.cerca_del_neutro);
+
+/* ---- Ventana ---- */
+let W=5;const N=120;
+$('tamanos').innerHTML=[1,3,5,10].map(w=>`<button type="button" data-w="${w}" aria-pressed="${w===W}">${w} ${w===1?'segundo':'segundos'}</button>`).join('');
+$('ondas').innerHTML=Array.from({length:N},(_,i)=>`<i style="height:${22+70*Math.abs(Math.sin(i*.31)*Math.cos(i*.117+1)*.8+.2*Math.sin(i*1.9))}%"></i>`).join('');
+function ventana(){
+  const t=+$('instante').value,k=s=>Math.max(0,Math.min(cancion.v.length-1,Math.round(s-cancion.inicio)));
+  $('marca').style.left=(t-W)/60*100+'%';$('marca').style.width=W/60*100+'%';
+  [...$('ondas').children].forEach((b,i)=>{const s=(i+.5)/N*60;b.className=s>=t-W&&s<=t?'si':''});
+  $('anot').innerHTML=Array.from({length:60},(_,s)=>`<i style="background:${s<cancion.inicio?'transparent':C[emo(cancion.v[k(s)],cancion.a[k(s)])]}"></i>`).join('');
+  $('explica').textContent=`Ventana del segundo ${num(t-W)} al ${num(t)}. Su etiqueta es la emoción anotada en el segundo ${num(t)}: ${emo(cancion.v[k(t)],cancion.a[k(t)])}.`}
+$('tamanos').onclick=e=>{const b=e.target.closest('button');if(!b)return;W=+b.dataset.w;[...$('tamanos').children].forEach(x=>x.setAttribute('aria-pressed',x===b));ventana()};
+$('instante').oninput=ventana;
+
+/* ---- Particiones ---- */
+$('barras').innerHTML=[['entrenamiento','Entrenamiento'],['validación','Validación'],['prueba','Prueba']].map(([k,n])=>{const p=D.particiones[k];return `<div class="parte"><div><h3>${n}</h3><p>${num(p.canciones)} canciones (${pct(p.canciones/D.total_canciones)})</p></div><div class="apil">${orden.map(e=>`<div style="background:${C[e]};width:${p[e]*100}%" title="${e}: ${pct(p[e],1)}">${pct(p[e])}</div>`).join('')}</div></div>`}).join('')+`<p class="intro" style="margin:0">De izquierda a derecha: ${orden.join(', ')}.</p>`;
+
+/* ---- Resultados reales cargados por la persona ---- */
+function resultados(m){
+  if(!Array.isArray(m.validacion)||!Array.isArray(m.prueba))throw 0;
+  const fila=(n,x)=>{const f=document.createElement('div');f.className='f';const a=document.createElement('span'),b=document.createElement('i'),c=document.createElement('em');a.textContent=n;b.style.width=Math.max(0,Math.min(1,+x))*100+'%';c.textContent=(+x).toFixed(3);f.append(a,b,c);return f};
+  const bloque=(t,fs)=>{const d=document.createElement('div'),h=document.createElement('h3');d.className='res';h.textContent=t;d.append(h,...fs);return d};
+  $('rdatos').replaceChildren(bloque('F1 macro en validación',[...m.validacion].sort((a,b)=>b.f1_macro-a.f1_macro).map(r=>fila(r.modelo,r.f1_macro))),bloque('F1 macro en prueba',m.prueba.map(r=>fila(r.version,r.f1_macro))));
+  $('rtitulo').textContent=m.modelo_final?`Modelo elegido: ${m.modelo_final}`:'Resultados del entrenamiento';
+  $('rtexto').textContent=m.ventana_s?`Usa ventanas de ${m.ventana_s} segundos. Datos leídos de tu archivo metricas.json.`:'Datos leídos de tu archivo metricas.json.'}
+$('metricas').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('rerror').textContent='';try{resultados(JSON.parse(await f.text()))}catch{$('rerror').textContent='Ese archivo no es el metricas.json del proyecto. Búscalo dentro de SonicMood_Modelo_Final.zip.'}e.target.value=''};
+
+franja();boton();dibujar();ventana();requestAnimationFrame(cuadro);
+}
+</script>
+</body>
+</html>

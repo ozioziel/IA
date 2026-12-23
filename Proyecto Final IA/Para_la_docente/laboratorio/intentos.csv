@@ -1,0 +1,7 @@
+﻿archivo,esperada,predicha,confianza,aceptada,umbral,prob_desconocida,fotogramas_con_mano,fps,grabacion
+20261217_010635_954701,,HELLO,0.6885,True,0.2,0.4522,8,15.2,automática
+20261217_010637_557741,,HELLO,0.7578,True,0.2,0.8877,11,14.8,automática
+20261217_010641_763141,,THANKYOU,0.6331,True,0.2,0.8083,13,15.8,automática
+20261217_010647_112976,,UNDERSTAND,0.2723,True,0.2,0.8733,8,16.5,automática
+20261217_010653_691020,,HELLO,0.7595,True,0.2,0.7425,7,15.1,automática
+20261217_010659_118156,,HELLO,0.5868,True,0.2,0.7386,10,15.8,automática
